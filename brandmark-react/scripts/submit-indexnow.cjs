@@ -2,7 +2,7 @@ const https = require('https');
 
 const HOST = 'www.brandmarksolutions.site';
 const BASE_URL = `https://${HOST}`;
-const KEY = '2200164027ab4af5be4324f97cdbc452';
+const KEY = '40ea8efdccc64c2e9e445a53d99490f1';
 const KEY_LOCATION = `${BASE_URL}/${KEY}.txt`;
 
 const { allRoutes } = require('./routes.cjs');
