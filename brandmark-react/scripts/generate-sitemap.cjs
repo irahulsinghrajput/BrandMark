@@ -120,8 +120,8 @@ function generateSitemap() {
     fs.writeFileSync(path.join(dir, 'news-sitemap.xml'), newsSitemapXml);
     fs.writeFileSync(path.join(dir, 'rss.xml'), rssXml);
     // IndexNow Key verification file for Bing & Yandex instant indexing
-    const keyFile = path.join(dir, '7f8a9b1c2d3e4f5a6b7c8d9e0f1a2b3c.txt');
-    if (!fs.existsSync(keyFile)) fs.writeFileSync(keyFile, '7f8a9b1c2d3e4f5a6b7c8d9e0f1a2b3c');
+    const keyFile = path.join(dir, '2200164027ab4af5be4324f97cdbc452.txt');
+    if (!fs.existsSync(keyFile)) fs.writeFileSync(keyFile, '2200164027ab4af5be4324f97cdbc452');
   };
 
   const ROOT_DIR = path.join(__dirname, '../..');
