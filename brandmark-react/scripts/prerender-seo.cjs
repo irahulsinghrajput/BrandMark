@@ -438,7 +438,7 @@ async function prerenderSeo() {
   // and without the home page's canonical or content.
   const shell = templateHtml
     .replace(/\s*<link rel="canonical"[^>]*>/gi, '')
-    .replace(/\s*<meta name="(googlebot|bingbot)"[^>]*>/gi, '')
+    .replace(/\s*<meta name="(googlebot|bingbot|slurp|duckduckbot|yandex)"[^>]*>/gi, '')
     .replace(/<meta name="robots"[^>]*>/i, '<meta name="robots" content="noindex" />');
   fs.mkdirSync(path.join(DIST_DIR, 'app-shell'), { recursive: true });
   fs.writeFileSync(path.join(DIST_DIR, 'app-shell', 'index.html'), shell, 'utf8');
