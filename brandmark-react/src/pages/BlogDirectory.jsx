@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { Search, ChevronRight, Calendar, User, Tag } from 'lucide-react';
+import { Search, ChevronRight, Calendar, User, Tag, ExternalLink } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '../lib/supabase';
 import { SEO } from '../components/SEO';
@@ -80,7 +80,12 @@ const BlogDirectory = () => {
             "@type": "Blog",
             "name": "BrandMark Solutions Blog",
             "url": "https://www.brandmarksolutions.site/blog",
-            "description": "Insights on digital marketing, SEO, AI automation, and web development."
+            "description": "Insights on digital marketing, SEO, AI automation, and web development.",
+            "publisher": {
+              "@type": "Corporation",
+              "name": "BrandMark Media Solutions Private Limited",
+              "url": "https://www.brandmarksolutions.site"
+            }
           },
           {
             "@context": "https://schema.org",
@@ -96,6 +101,17 @@ const BlogDirectory = () => {
               "name": "Blog",
               "item": "https://www.brandmarksolutions.site/blog"
             }]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": "BrandMark Solutions Published Insights & Playbooks",
+            "itemListElement": blogs.slice(0, 35).map((b, idx) => ({
+              "@type": "ListItem",
+              "position": idx + 1,
+              "url": `https://www.brandmarksolutions.site/blog/${b.slug || b.id}`,
+              "name": b.title
+            }))
           }
         ]}
       />
@@ -151,6 +167,8 @@ const BlogDirectory = () => {
             {filteredBlogs.map(blog => (
               <Link 
                 to={`/blog/${blog.slug}`} 
+                target="_blank"
+                rel="noopener noreferrer"
                 key={blog.id || blog.slug}
                 className="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-xl transition-all duration-300 group flex flex-col"
               >
@@ -200,7 +218,10 @@ const BlogDirectory = () => {
                       )}
                       <span>{blog.author || 'BrandMark Team'}</span>
                     </div>
-                    <ChevronRight className="w-5 h-5 text-brand-orange transform group-hover:translate-x-1 transition-transform" />
+                    <div className="flex items-center gap-1.5 text-xs font-semibold text-brand-orange group-hover:text-orange-600 transition-colors">
+                      <span>Read article</span>
+                      <ExternalLink className="w-3.5 h-3.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </div>
                   </div>
                 </div>
               </Link>

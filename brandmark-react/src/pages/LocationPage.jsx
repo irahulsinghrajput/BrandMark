@@ -281,7 +281,7 @@ export const LocationPage = () => {
                 ))}
               </ol>
               <p className="mt-10 text-slate-600">
-                More to read: <Link className="text-orange-600 font-semibold hover:underline" to="/blog/digital-marketing-patna-guide">guide to digital marketing in Patna</Link>,{' '}
+                More to read: <Link className="text-orange-600 font-semibold hover:underline" to="/blog/digital-marketing-patna-guide" target="_blank" rel="noopener noreferrer">guide to digital marketing in Patna</Link>,{' '}
                 <Link className="text-orange-600 font-semibold hover:underline" to="/services/social-media">social media marketing</Link>,{' '}
                 <Link className="text-orange-600 font-semibold hover:underline" to="/services/web-development">website development</Link> and{' '}
                 <Link className="text-orange-600 font-semibold hover:underline" to="/portfolio">our work</Link>.

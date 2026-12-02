@@ -196,7 +196,7 @@ export const ServiceDetail = () => {
               <h2 className="text-xl font-bold text-brand-navy mb-4">Helpful reading</h2>
               <ul className="space-y-2">
                 {articles.map((b) => (
-                  <li key={b.id || b.slug}><Link to={`/blog/${b.slug || b.id}`} className="text-brand-orange hover:underline">{b.title}</Link></li>
+                  <li key={b.id || b.slug}><Link to={`/blog/${b.slug || b.id}`} target="_blank" rel="noopener noreferrer" className="text-brand-orange hover:underline">{b.title}</Link></li>
                 ))}
               </ul>
             </div>

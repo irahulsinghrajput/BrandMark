@@ -136,19 +136,19 @@ export const Footer = () => {
             <h4 className="text-white tracking-wider text-sm font-bold mb-6">FEATURED PLAYBOOKS</h4>
             <ul className="flex flex-col gap-4">
               <li>
-                <Link to="/blog/restaurant-marketing-cloud-kitchen-growth-patna" className="text-[#94A3B8] hover:text-white hover:translate-x-1 transition-all duration-300 inline-block text-sm">Restaurant & Cloud Kitchen Patna</Link>
+                <Link to="/blog/restaurant-marketing-cloud-kitchen-growth-patna" target="_blank" rel="noopener noreferrer" className="text-[#94A3B8] hover:text-white hover:translate-x-1 transition-all duration-300 inline-block text-sm">Restaurant & Cloud Kitchen Patna</Link>
               </li>
               <li>
-                <Link to="/blog/digital-transformation-bihar-government-portals" className="text-[#94A3B8] hover:text-white hover:translate-x-1 transition-all duration-300 inline-block text-sm">GovTech Bihar Portals</Link>
+                <Link to="/blog/digital-transformation-bihar-government-portals" target="_blank" rel="noopener noreferrer" className="text-[#94A3B8] hover:text-white hover:translate-x-1 transition-all duration-300 inline-block text-sm">GovTech Bihar Portals</Link>
               </li>
               <li>
-                <Link to="/blog/school-admission-marketing-bihar" className="text-[#94A3B8] hover:text-white hover:translate-x-1 transition-all duration-300 inline-block text-sm">School Admission (GIS Patna)</Link>
+                <Link to="/blog/school-admission-marketing-bihar" target="_blank" rel="noopener noreferrer" className="text-[#94A3B8] hover:text-white hover:translate-x-1 transition-all duration-300 inline-block text-sm">School Admission (GIS Patna)</Link>
               </li>
               <li>
-                <Link to="/blog/healthcare-digital-marketing-hospitals-patna-bihar" className="text-[#94A3B8] hover:text-white hover:translate-x-1 transition-all duration-300 inline-block text-sm">Hospital Marketing Patna</Link>
+                <Link to="/blog/healthcare-digital-marketing-hospitals-patna-bihar" target="_blank" rel="noopener noreferrer" className="text-[#94A3B8] hover:text-white hover:translate-x-1 transition-all duration-300 inline-block text-sm">Hospital Marketing Patna</Link>
               </li>
               <li>
-                <Link to="/blog/d2c-ecommerce-brand-scaling-tier-2-india" className="text-[#94A3B8] hover:text-white hover:translate-x-1 transition-all duration-300 inline-block text-sm">D2C E-Commerce Scaling</Link>
+                <Link to="/blog/d2c-ecommerce-brand-scaling-tier-2-india" target="_blank" rel="noopener noreferrer" className="text-[#94A3B8] hover:text-white hover:translate-x-1 transition-all duration-300 inline-block text-sm">D2C E-Commerce Scaling</Link>
               </li>
             </ul>
           </div>

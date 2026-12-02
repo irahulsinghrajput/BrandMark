@@ -327,6 +327,8 @@ export const BlogPost = () => {
                   <Link 
                     key={idx} 
                     to={`/blog/${post.slug || post.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="group block"
                   >
                     <div className="aspect-video bg-brand-navy/10 rounded-xl mb-4 relative overflow-hidden">

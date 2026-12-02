@@ -139,6 +139,8 @@ export const AuthorPage = () => {
                     <Link 
                       key={idx} 
                       to={`/blog/${article.slug || article.id}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="group flex flex-col sm:flex-row bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md border border-gray-100 transition-all transform hover:-translate-y-1"
                     >
                       <div className="w-full sm:w-48 h-48 sm:h-auto bg-gray-100 flex-shrink-0 relative overflow-hidden flex items-center justify-center">

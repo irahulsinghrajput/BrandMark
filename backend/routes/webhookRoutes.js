@@ -18,10 +18,11 @@ const express = require('express');
 const router  = express.Router();
 const metaWebhookController = require('../controllers/metaWebhookController');
 
-// ─── Configuration (all from .env) ───────────────────────────────────────────
-const VERIFY_TOKEN  = process.env.META_VERIFY_TOKEN  || 'brandmark_meta_secret_2026';
-const N8N_URL       = process.env.N8N_WEBHOOK_URL    || 'https://n8n-latest-jyat.onrender.com/webhook/af413bd6-3005-467c-b419-aeabf12e9697';
-const N8N_SECRET    = process.env.N8N_WEBHOOK_SECRET || 'W27fFgcKR9HdjN4';
+// ─── Configuration (env only — no hard-coded fallbacks) ──────────────────────
+// Read at call time so a missing value is never replaced by a default secret.
+const getVerifyToken = () => process.env.META_VERIFY_TOKEN  || '';
+const getN8nUrl      = () => process.env.N8N_WEBHOOK_URL    || '';
+const getN8nSecret   = () => process.env.N8N_WEBHOOK_SECRET || '';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -97,15 +98,25 @@ function extractMessage(body, channel) {
  * Wraps the raw Meta payload with enriched metadata.
  */
 async function forwardToN8n(payload) {
+  const n8nUrl    = getN8nUrl();
+  const n8nSecret = getN8nSecret();
+  if (!n8nUrl || !n8nSecret) {
+    const missing = [!n8nUrl && 'N8N_WEBHOOK_URL', !n8nSecret && 'N8N_WEBHOOK_SECRET']
+      .filter(Boolean)
+      .join(', ');
+    console.warn(`[MetaWebhook→n8n] ⚠️ Forwarding skipped for ${payload.channel} event: missing ${missing}`);
+    return;
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 10000);
 
   try {
-    const res = await fetch(N8N_URL, {
+    const res = await fetch(n8nUrl, {
       method: 'POST',
       headers: {
         'Content-Type':   'application/json',
-        'x-webhook-secret': N8N_SECRET,
+        'x-webhook-secret': n8nSecret,
         'x-source-channel': payload.channel || 'meta'
       },
       body: JSON.stringify(payload),
@@ -136,10 +147,16 @@ router.get('/meta', (req, res) => {
   const mode      = urlObj.searchParams.get('hub.mode');
   const token     = urlObj.searchParams.get('hub.verify_token');
   const challenge = urlObj.searchParams.get('hub.challenge');
+  const verifyToken = getVerifyToken();
 
-  console.log('[MetaWebhook] 🔐 Verification request — mode:', mode, '| token match:', token === VERIFY_TOKEN);
+  if (!verifyToken) {
+    console.error('[MetaWebhook] ⛔ Verification refused — META_VERIFY_TOKEN is not set');
+    return res.sendStatus(403);
+  }
 
-  if (mode === 'subscribe' && token === VERIFY_TOKEN) {
+  console.log('[MetaWebhook] 🔐 Verification request — mode:', mode, '| token match:', token === verifyToken);
+
+  if (mode === 'subscribe' && token === verifyToken) {
     console.log('[MetaWebhook] ✅ Webhook VERIFIED — returning challenge');
     return res.status(200).send(challenge);
   }
@@ -192,8 +209,9 @@ router.get('/health', (req, res) => {
   res.json({
     status: 'OK',
     service: 'Meta Webhook Router',
-    verifyTokenConfigured: VERIFY_TOKEN !== 'brandmark_meta_secret_2026',
-    n8nUrl: N8N_URL.replace(/\/webhook.*$/, '/webhook/***'),
+    verifyTokenConfigured: !!getVerifyToken(),
+    n8nConfigured: !!(getN8nUrl() && getN8nSecret()),
+    n8nUrl: getN8nUrl() ? getN8nUrl().replace(/\/webhook.*$/, '/webhook/***') : null,
     timestamp: new Date().toISOString()
   });
 });

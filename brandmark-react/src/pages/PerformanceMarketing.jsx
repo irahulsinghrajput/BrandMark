@@ -239,7 +239,7 @@ export const PerformanceMarketing = () => {
             </div>
             <p className="mt-8 text-brand-text-muted">
               Want to learn more first? Read our guide on{' '}
-              <Link to="/blog/maximizing-roi-meta-ads" className="text-brand-orange font-semibold hover:underline">maximizing ROI with Meta Ads</Link>.
+              <Link to="/blog/maximizing-roi-meta-ads" target="_blank" rel="noopener noreferrer" className="text-brand-orange font-semibold hover:underline">maximizing ROI with Meta Ads</Link>.
             </p>
           </section>
 

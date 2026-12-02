@@ -1,7 +1,8 @@
 /**
  * n8nWebhookService.js
  * Sends lead data to the n8n automation workflow via HTTP POST.
- * Reads credentials from environment variables for security.
+ * Reads the URL and secret only from environment variables (N8N_WEBHOOK_URL,
+ * N8N_WEBHOOK_SECRET). If either is missing, forwarding is skipped and logged.
  * Falls back gracefully so lead is never lost if n8n is unreachable.
  */
 
@@ -11,12 +12,20 @@ const WEBHOOK_TIMEOUT_MS = 15000;
 /**
  * Sends lead data to the configured n8n webhook.
  * @param {object} leadData - The lead payload (fullName, email, websiteUrl, source, etc.)
- * @returns {Promise<object>} n8n response JSON or { success: true } fallback
+ * @returns {Promise<object>} n8n response JSON, { success: true } fallback,
+ *   or { success: false, skipped: true } when n8n is not configured
  */
 const sendToN8nWebhook = async (leadData) => {
-  // Using the correct production Render URL for your n8n instance
-  const webhookUrl = process.env.N8N_WEBHOOK_URL || "https://n8n-latest-jyat.onrender.com/webhook/af413bd6-3005-467c-b419-aeabf12e9697";
-  const webhookSecret = process.env.N8N_WEBHOOK_SECRET || "W27fFgcKR9HdjN4";
+  const webhookUrl = process.env.N8N_WEBHOOK_URL;
+  const webhookSecret = process.env.N8N_WEBHOOK_SECRET;
+
+  if (!webhookUrl || !webhookSecret) {
+    const missing = [!webhookUrl && "N8N_WEBHOOK_URL", !webhookSecret && "N8N_WEBHOOK_SECRET"]
+      .filter(Boolean)
+      .join(", ");
+    console.warn(`⚠️  n8n forwarding skipped for ${leadData.email}: missing ${missing}`);
+    return { success: false, skipped: true, reason: `missing ${missing}` };
+  }
 
   // Abort controller for request timeout
   const controller = new AbortController();
@@ -73,8 +82,9 @@ const sendToN8nWebhook = async (leadData) => {
  * @returns {Promise<boolean>} true if n8n server responds
  */
 const pingN8n = async () => {
-  const baseUrl = (process.env.N8N_WEBHOOK_URL || "https://n8n-latest-jyat.onrender.com/webhook-test/af413bd6-3005-467c-b419-aeabf12e9697")
-    .replace(/\/webhook.*$/, "");
+  const webhookUrl = process.env.N8N_WEBHOOK_URL;
+  if (!webhookUrl) return false;
+  const baseUrl = webhookUrl.replace(/\/webhook.*$/, "");
 
   try {
     const controller = new AbortController();
