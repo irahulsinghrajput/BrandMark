@@ -13,28 +13,13 @@ export const SEO = ({
   const baseSchema = [
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "BrandMark Media Solutions Pvt Ltd",
-      "alternateName": [
-        "BrandMark Media Solutions Private Limited",
-        "BrandMark Solutions Private Limited",
-        "BrandMark Media Solutions",
-        "Brandmark Media Solutions Pvt Ltd",
-        "BrandMark Solutions"
-      ],
-      "url": "https://www.brandmarksolutions.site"
-    },
-    {
-      "@context": "https://schema.org",
       "@type": ["Organization", "Corporation"],
-      "name": "BrandMark Solutions",
+      "name": "BrandMark Media Solutions",
       "legalName": "BrandMark Media Solutions Private Limited",
       "alternateName": [
+        "BrandMark Solutions",
         "BrandMark Media Solutions Private Limited",
         "BrandMark Solutions Private Limited",
-        "BrandMark Media Solutions Pvt Ltd",
-        "BrandMark Solutions Pvt Ltd",
-        "BrandMark Media Solutions",
         "BrandMark"
       ],
       "url": "https://www.brandmarksolutions.site",
@@ -57,13 +42,12 @@ export const SEO = ({
     {
       "@context": "https://schema.org",
       "@type": "ProfessionalService",
-      "name": "BrandMark Solutions",
+      "name": "BrandMark Media Solutions",
       "legalName": "BrandMark Media Solutions Private Limited",
       "alternateName": [
-        "BrandMark Solutions Private Limited",
+        "BrandMark Solutions",
         "BrandMark Media Solutions Private Limited",
-        "Brandmark Media Solutions Pvt Ltd",
-        "BrandMark Media Solutions"
+        "BrandMark Solutions Private Limited"
       ],
       "image": "https://www.brandmarksolutions.site/brandmark-logo-new.png.webp",
       "@id": "https://www.brandmarksolutions.site",
@@ -133,7 +117,7 @@ export const SEO = ({
       
       {/* OpenGraph / Facebook */}
       <meta property="og:type" content={type || "website"} />
-      <meta property="og:site_name" content="BrandMark Media Solutions Pvt Ltd" />
+      <meta property="og:site_name" content="BrandMark Media Solutions" />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImage} />

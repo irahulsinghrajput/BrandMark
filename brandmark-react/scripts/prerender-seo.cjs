@@ -93,7 +93,9 @@ function buildHtmlPage(templateHtml, {
   schemas = [],
   bodyHtml = ''
 }) {
-  let html = templateHtml;
+  let html = templateHtml
+    .replace(/\s*<meta property="og:site_name"[^>]*>/gi, '')
+    .replace(/\s*<script type="application\/ld\+json" data-website-schema>[\s\S]*?<\/script>/gi, '');
 
   // 1. Title
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
@@ -120,7 +122,7 @@ function buildHtmlPage(templateHtml, {
     <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
     <meta property="og:type" content="${escapeHtml(ogType)}" />
     <meta property="og:image" content="${escapeHtml(ogImage || `${BASE_URL}/brandmark-logo-new.png.webp`)}" />
-    <meta property="og:site_name" content="BrandMark Media Solutions Pvt Ltd" />
+    <meta property="og:site_name" content="BrandMark Media Solutions" />
     ${publishedDate ? `<meta property="article:published_time" content="${escapeHtml(publishedDate)}" />` : ''}
     ${author ? `<meta property="article:author" content="${escapeHtml(author)}" />` : ''}
     ${category ? `<meta property="article:section" content="${escapeHtml(category)}" />` : ''}
@@ -177,7 +179,7 @@ async function prerenderSeo() {
     const pubDate = (blog.date_published || blog.date || new Date().toISOString()).split('T')[0];
     const modDate = (blog.date_modified || blog.date_published || blog.date || pubDate).split('T')[0];
     const desc = blog.description || blog.excerpt || `Read ${blog.title} by ${authorName} on the official BrandMark Media Solutions website.`;
-    const pageTitle = `${blog.title} | BrandMark Media Solutions Pvt Ltd`;
+    const pageTitle = `${blog.title} | BrandMark Media Solutions`;
 
     const articleSchema = {
       "@context": "https://schema.org",
@@ -315,7 +317,7 @@ async function prerenderSeo() {
   // ------------------------------------------------------------------------
   // 2. PRERENDER /blog DIRECTORY PAGE
   // ------------------------------------------------------------------------
-  const blogDirectoryTitle = "Digital Marketing, SEO & AI Growth Blog | BrandMark Media Solutions Pvt Ltd";
+  const blogDirectoryTitle = "Digital Marketing, SEO & AI Growth Blog | BrandMark Media Solutions";
   const blogDirectoryDesc = "Explore all 27+ expert guides, case studies, and business growth strategies from BrandMark Media Solutions Private Limited (BrandMark Solutions) in Patna, Bihar.";
   const blogDirectoryUrl = `${BASE_URL}/blog`;
 
@@ -422,13 +424,18 @@ async function prerenderSeo() {
     if (errors.length || !title || !canonical || words < 100 || /noindex/.test(head)) {
       problems.push(`${route}: title=${title} canonical=${canonical} words=${words} ${errors.map((e) => e.message).join('; ')}`);
     }
-    const page = templateHtml
-      // the page brings its own title, description, canonical, etc. (exactly one of each)
+    let page = templateHtml
+      // the page brings its own title, description, canonical, og:site_name, etc. (exactly one of each)
       .replace(/<title>[\s\S]*?<\/title>/i, '')
       .replace(/\s*<meta name="(description|keywords)"[^>]*>/gi, '')
+      .replace(/\s*<meta property="og:site_name"[^>]*>/gi, '')
       .replace(/\s*<link rel="canonical"[^>]*>/gi, '')
       .replace('</head>', () => `${head}\n</head>`)
       .replace('<div id="root"></div>', () => `<div id="root" hidden></div><div id="prerendered">${body}</div>`);
+    // Google Site Names spec: keep WebSite structured data strictly on the homepage
+    if (route !== '/') {
+      page = page.replace(/\s*<script type="application\/ld\+json" data-website-schema>[\s\S]*?<\/script>/gi, '');
+    }
     const dir = path.join(DIST_DIR, route);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), page, 'utf8');
@@ -438,6 +445,7 @@ async function prerenderSeo() {
   // and without the home page's canonical or content.
   const shell = templateHtml
     .replace(/\s*<link rel="canonical"[^>]*>/gi, '')
+    .replace(/\s*<script type="application\/ld\+json" data-website-schema>[\s\S]*?<\/script>/gi, '')
     .replace(/\s*<meta name="(googlebot|bingbot|slurp|duckduckbot|yandex)"[^>]*>/gi, '')
     .replace(/<meta name="robots"[^>]*>/i, '<meta name="robots" content="noindex" />');
   fs.mkdirSync(path.join(DIST_DIR, 'app-shell'), { recursive: true });

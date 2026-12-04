@@ -179,7 +179,7 @@ export const BlogPost = () => {
     <PageTransition>
       <div className="bg-white min-h-screen pt-24 pb-20">
         <SEO 
-          title={`${blog.title} | BrandMark Media Solutions Pvt Ltd`} 
+          title={`${blog.title} | BrandMark Media Solutions`} 
           description={blog.description || blog.excerpt || `Read ${blog.title} by ${blog.author || 'BrandMark Team'}`}
           canonicalUrl={canonicalUrl}
           ogImage={blogCoverUrl}
