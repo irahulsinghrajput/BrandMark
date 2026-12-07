@@ -106,7 +106,7 @@ const BlogDirectory = () => {
             "@context": "https://schema.org",
             "@type": "ItemList",
             "name": "BrandMark Solutions Published Insights & Playbooks",
-            "itemListElement": blogs.slice(0, 35).map((b, idx) => ({
+            "itemListElement": blogs.slice(0, 60).map((b, idx) => ({
               "@type": "ListItem",
               "position": idx + 1,
               "url": `https://www.brandmarksolutions.site/blog/${b.slug || b.id}`,
