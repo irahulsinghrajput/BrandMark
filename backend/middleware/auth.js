@@ -6,7 +6,7 @@ const auth = async (req, res, next) => {
     try {
         // Get token from Authorization header OR from httpOnly cookie
         let token = req.header('Authorization')?.replace('Bearer ', '');
-        
+
         // If no Authorization header, check for cookie
         if (!token) {
             token = req.cookies?.authToken;
@@ -21,16 +21,24 @@ const auth = async (req, res, next) => {
 
         // Verify token
         const jwtSecret = process.env.JWT_SECRET;
-        
-        if (!jwtSecret || jwtSecret === 'your-super-secret-jwt-key-change-this-in-production') {
-            console.warn('⚠️  WARNING: Using default JWT secret! Change JWT_SECRET in .env file!');
+        const isPlaceholder = !jwtSecret || jwtSecret === 'your-super-secret-jwt-key-change-this-in-production';
+
+        if (isPlaceholder) {
+            if (process.env.NODE_ENV === 'production') {
+                console.error('⛔ JWT_SECRET is missing or insecure in production.');
+                return res.status(500).json({
+                    success: false,
+                    message: 'Authentication service is not configured'
+                });
+            }
+            console.warn('⚠️  WARNING: Using dev-only JWT secret fallback.');
         }
-        
-        const decoded = jwt.verify(token, jwtSecret || 'your-secret-key-change-in-production');
+
+        const decoded = jwt.verify(token, isPlaceholder ? 'dev-only-insecure-jwt-secret' : jwtSecret);
 
         // Find admin
         const admin = await Admin.findById(decoded.id).select('-password');
-        
+
         if (!admin) {
             return res.status(401).json({
                 success: false,

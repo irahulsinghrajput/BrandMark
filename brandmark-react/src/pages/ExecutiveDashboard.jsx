@@ -7,7 +7,7 @@ import {
 } from 'recharts';
 import { 
   TrendingUp, Users, DollarSign, Activity, FileText, Search, 
-  MapPin, MousePointer, ShieldAlert, CheckCircle, RefreshCw
+  AlertCircle, MousePointer, ShieldAlert, CheckCircle, RefreshCw
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import * as Sentry from '@sentry/react';
@@ -19,7 +19,7 @@ export const ExecutiveDashboard = () => {
   const [data, setData] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [isAdmin, setIsAdmin] = useState(true); // In production, verify JWT 'user_role' = 'admin'
+  const isAdmin = true; // Route access enforced by AdminRoute in App.jsx
 
   useEffect(() => {
     const fetchDashboardData = async () => {
@@ -48,7 +48,7 @@ export const ExecutiveDashboard = () => {
     return () => supabase.removeChannel(subscription);
   }, []);
 
-  if (!isAdmin) return <Navigate to="/admin-login" />;
+  if (!isAdmin) return <Navigate to="/student-login" replace />;
 
   if (isLoading) {
     return (

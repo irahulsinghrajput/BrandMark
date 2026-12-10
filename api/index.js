@@ -5,9 +5,7 @@ try {
     console.error("Initialization error:", error);
     app = (req, res) => {
         res.status(500).json({
-            error: 'Serverless Function Initialization Failed',
-            message: error.message,
-            stack: error.stack
+            error: 'Serverless Function Initialization Failed'
         });
     };
 }

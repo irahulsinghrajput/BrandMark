@@ -66,10 +66,12 @@ const allowedOrigins = [
 const CORS_ALLOWED_HEADERS = 'Content-Type, Authorization, X-CSRF-Token, X-API-Key';
 const CORS_ALLOWED_METHODS = 'GET,POST,PUT,DELETE,PATCH,OPTIONS';
 
-// Ensure file:// (Origin: null) requests always get explicit CORS headers.
+const allowNullOrigin = process.env.NODE_ENV !== 'production';
+
+// Ensure file:// (Origin: null) requests get CORS headers only in non-production environments.
 app.use((req, res, next) => {
     const origin = req.headers.origin;
-    if (!origin || origin === 'null') {
+    if (allowNullOrigin && (!origin || origin === 'null')) {
         res.setHeader('Access-Control-Allow-Origin', 'null');
         res.setHeader('Access-Control-Allow-Credentials', 'true');
         res.setHeader('Access-Control-Allow-Methods', CORS_ALLOWED_METHODS);
@@ -84,14 +86,15 @@ app.use((req, res, next) => {
 });
 
 app.use(cors({
-    origin: function(origin, callback) {
-        // Allow requests with no origin (like mobile apps, curl, or file:// pages)
-        if (!origin || origin === 'null') return callback(null, true);
-        
+    origin: function (origin, callback) {
+        // Allow server-to-server / curl requests without an Origin header.
+        if (!origin) return callback(null, true);
+        if (origin === 'null') return callback(null, allowNullOrigin);
+
         if (process.env.NODE_ENV === 'development') {
             return callback(null, true); // Allow all in development
         }
-        
+
         if (allowedOrigins.indexOf(origin) === -1) {
             // Do not throw here; returning false avoids turning CORS mismatch into 500s.
             return callback(null, false);
@@ -100,7 +103,7 @@ app.use(cors({
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-CSRF-Token'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-CSRF-Token', 'X-API-Key'],
     optionsSuccessStatus: 204
 }));
 
@@ -118,7 +121,15 @@ app.use(hpp()); // Prevent HTTP Parameter Pollution
 // Stateless so they work on serverless hosts (Vercel), where the request that issues a token
 // and the request that uses it can run in different instances that share no memory.
 const CSRF_TTL_MS = 2 * 60 * 60 * 1000; // 2 hours
-const csrfSecret = () => process.env.CSRF_SECRET || process.env.JWT_SECRET || 'dev-only-csrf-secret';
+const EPHEMERAL_CSRF_SECRET = crypto.randomBytes(32).toString('hex');
+const csrfSecret = () => {
+    const configured = process.env.CSRF_SECRET || process.env.JWT_SECRET;
+    if (configured) return configured;
+    if (process.env.NODE_ENV === 'production') {
+        throw new Error('CSRF_SECRET or JWT_SECRET must be set in production');
+    }
+    return EPHEMERAL_CSRF_SECRET;
+};
 const csrfSign = (payload) => crypto.createHmac('sha256', csrfSecret()).update(payload).digest('hex');
 
 app.get('/api/csrf-token', (req, res) => {
@@ -150,13 +161,12 @@ function validateCsrfToken(req, res, next) {
 app.use('/api/webhooks', require('./routes/webhookRoutes'));
 console.log('✅ Meta webhook routes loaded (pre-CSRF)');
 
-// Apply CSRF protection to form routes
-app.use('/api/contact', validateCsrfToken);
-app.use('/api/careers', validateCsrfToken);
-app.use('/api/newsletter', validateCsrfToken);
-app.use('/api/quotes', validateCsrfToken);
-app.use('/api/audit', validateCsrfToken);
-app.post('/api/leads/strategy', validateCsrfToken);
+// Apply rate limiting (POST submissions) & CSRF protection to form routes
+const postOnlyFormLimiter = (req, res, next) => (req.method === 'POST' ? formLimiter(req, res, next) : next());
+for (const route of ['/api/contact', '/api/careers', '/api/newsletter', '/api/quotes', '/api/audit']) {
+    app.use(route, postOnlyFormLimiter, validateCsrfToken);
+}
+app.post('/api/leads/strategy', formLimiter, validateCsrfToken);
 
 
 // Apply CSRF protection to admin endpoints
@@ -187,8 +197,8 @@ const requireDb = async (req, res, next) => {
         console.error(`❌ [DB Error] ${req.method} ${req.path}:`, err.message);
         return res.status(503).json({
             success: false,
-            message: 'Database connection failed. Please verify MONGODB_URI and MongoDB Atlas network access (0.0.0.0/0).',
-            error: err.message
+            message: 'Service temporarily unavailable due to a database connectivity issue.',
+            ...(process.env.NODE_ENV !== 'production' ? { error: err.message } : {})
         });
     }
 };
@@ -245,8 +255,8 @@ console.log('✅ Strategy request routes loaded');
 
 // Health Check
 app.get('/api/health', (req, res) => {
-    res.json({ 
-        status: 'OK', 
+    res.json({
+        status: 'OK',
         message: 'BrandMark API is running',
         timestamp: new Date().toISOString(),
         environment: process.env.NODE_ENV || 'development'
@@ -318,7 +328,7 @@ app.get('/api/health/social', async (req, res) => {
 
 // Debug: Test order route
 app.get('/api/test-order-route', (req, res) => {
-    res.json({ 
+    res.json({
         status: 'OK',
         message: 'Order route test endpoint working',
         timestamp: new Date().toISOString()

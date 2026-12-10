@@ -161,7 +161,7 @@ function App() {
                 <Route path="/admin/sales" element={<AdminRoute><SalesCRM /></AdminRoute>} />
                 <Route path="/admin/projects" element={<AdminRoute><ProjectOperations /></AdminRoute>} />
                 <Route path="/admin/team" element={<AdminRoute><TeamCollaboration /></AdminRoute>} />
-                <Route path="/admin/analytics" element={<AdminRoute><SystemAnalytics /></AdminRoute>} />
+                <Route path="/admin/system-analytics" element={<AdminRoute><SystemAnalytics /></AdminRoute>} />
                 <Route path="/admin/settings" element={<AdminRoute><SystemAdministration /></AdminRoute>} />
                 <Route path="/admin/system-health" element={<AdminRoute><SystemHealth /></AdminRoute>} />
                 <Route path="/admin/knowledge" element={<AdminRoute><KnowledgeBaseAdmin /></AdminRoute>} />
@@ -186,6 +186,7 @@ function App() {
 
                 {/* --- Protected Client Routes --- */}
                 <Route path="/portal/dashboard" element={<ClientRoute><ClientPortalDashboard /></ClientRoute>} />
+                <Route path="/client-login" element={<Navigate to="/student-login" replace />} />
                 
                 {/* New SEO Architecture Routes */}
                 <Route path="/contact" element={<ContactPage />} />
