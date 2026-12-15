@@ -74,7 +74,7 @@ export const SEO = ({
       ],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Gangotri, Buddha Colony",
+        "streetAddress": "Gangotri Sadan, Buddha Colony",
         "addressLocality": "Patna",
         "addressRegion": "Bihar",
         "postalCode": "800001",

@@ -4,9 +4,9 @@
 export const serviceContent = {
   'digital-marketing': {
     title: 'Digital Marketing & SEO',
-    h1: 'Digital Marketing & SEO Services in Patna, Bihar',
-    seoTitle: 'Digital Marketing & SEO Services in Patna, Bihar | BrandMark',
-    seoDescription: 'SEO, Google Maps, Google Ads and Meta Ads for businesses in Patna and across Bihar. One team in Buddha Colony, Patna, with every lead tracked.',
+    h1: 'Digital Marketing Company & SEO Agency in Patna, Bihar',
+    seoTitle: 'Digital Marketing Company & SEO Agency in Patna, Bihar | BrandMark',
+    seoDescription: 'Full-service digital marketing company in Patna & Bihar: SEO, Google Maps, Google Ads and Meta Ads from Buddha Colony, with every enquiry tracked.',
     subtitle: 'SEO, Google Maps, search ads and social ads that bring enquiries, planned and measured by one team in Patna.',
     intro: [
       'Most buyers in Patna check Google, Maps or Instagram before they call. Digital marketing decides whether they find you or the business down the road, and whether your website gives them a reason to get in touch.',
@@ -32,7 +32,7 @@ export const serviceContent = {
       { q: 'Do you work with businesses outside Patna?', a: 'Yes. We are based in Patna and work with businesses across Bihar. Most work is done online, and we can plan site visits or shoots when they are needed.' },
       { q: 'Who owns the accounts and data?', a: 'You do. Your ad accounts, analytics, website and Google Business Profile should stay in your name, with us added as a manager.' }
     ],
-    blogs: ['digital-marketing-patna-guide', 'google-ranking-local-seo-mastery', 'maximizing-roi-meta-ads'],
+    blogs: ['best-digital-marketing-company-bihar-patna-checklist', 'digital-marketing-patna-guide', 'google-ranking-local-seo-mastery'],
     related: ['performance-marketing', 'social-media', 'web-development']
   },
 
@@ -72,9 +72,9 @@ export const serviceContent = {
 
   'social-media': {
     title: 'Social Media Marketing',
-    h1: 'Social Media Marketing Agency in Patna, Bihar',
-    seoTitle: 'Social Media Marketing Agency in Patna, Bihar | BrandMark',
-    seoDescription: 'Social media management in Patna and Bihar: Instagram, Facebook, YouTube and LinkedIn strategy, Reels, design, posting and paid promotion by one team.',
+    h1: 'Social Media Marketing Agency in Bihar & Patna',
+    seoTitle: 'Social Media Marketing Agency in Bihar & Patna | BrandMark Solutions',
+    seoDescription: 'Social media marketing agency in Bihar & Patna: Instagram Reels, Meta Ads, YouTube, LinkedIn, commercial photography and creator campaigns by one in-house team.',
     subtitle: 'Strategy, Reels, design, posting and promotion for Instagram, Facebook, YouTube and LinkedIn.',
     intro: [
       'Regular posting alone rarely brings customers. People in Patna follow pages that feel local, useful and real, and they message the ones that answer.',
@@ -100,7 +100,7 @@ export const serviceContent = {
       { q: 'Can you promise a number of followers?', a: 'No, and bought followers hurt a page. We focus on reach among the right people, messages and enquiries.' },
       { q: 'Do you manage pages for businesses in other Bihar cities?', a: 'Yes. Planning, design and posting are done online, and shoots can be scheduled in your city.' }
     ],
-    blogs: ['dominate-social-media-2026', 'high-converting-content-creation', 'restaurant-marketing-cloud-kitchen-growth-patna'],
+    blogs: ['social-media-marketing-agency-bihar-growth-playbook', 'dominate-social-media-2026', 'high-converting-content-creation'],
     related: ['videography', 'influencer-marketing', 'performance-marketing']
   },
 

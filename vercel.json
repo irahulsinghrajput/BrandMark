@@ -674,6 +674,16 @@
       "source": "/fullstack-module-15.html",
       "destination": "/courses",
       "permanent": true
+    },
+    {
+      "source": "/locations/:city(gaya|muzaffarpur|darbhanga|bhagalpur|purnia)",
+      "destination": "/locations/bihar",
+      "permanent": true
+    },
+    {
+      "source": "/locations/:city(ranchi|delhi|noida|ghaziabad|gurgaon|lucknow|varanasi|prayagraj|kanpur)",
+      "destination": "/services/digital-marketing",
+      "permanent": true
     }
   ],
   "rewrites": [

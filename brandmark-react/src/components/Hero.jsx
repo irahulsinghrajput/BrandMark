@@ -44,6 +44,12 @@ export const Hero = () => {
       </div>
 
       <div className="relative max-w-7xl mx-auto px-6 text-center z-10 flex flex-col items-center">
+        <div className="overflow-hidden mb-5">
+          <p className="reveal-text inline-flex items-center px-4 py-1.5 rounded-full bg-brand-navy/5 border border-brand-navy/10 text-xs sm:text-sm font-bold uppercase tracking-widest text-brand-navy">
+            Digital Marketing Company & Social Media Agency • Patna, Bihar
+          </p>
+        </div>
+
         <div className="overflow-hidden mb-2">
           <h1 ref={textRef} className="reveal-text text-6xl md:text-8xl lg:text-9xl font-extrabold tracking-tighter text-brand-navy leading-none">
             Brand Mark
@@ -55,14 +61,14 @@ export const Hero = () => {
           </h2>
         </div>
         
-        <div className="overflow-hidden mb-12">
+        <div className="overflow-hidden mb-10">
           <p className="reveal-text mt-4 max-w-2xl mx-auto text-xl md:text-2xl text-brand-text-body font-light">
-            A digital marketing, social media and website development agency in Patna, Bihar.
+            A full-service digital marketing company, social media agency, and website development partner in Patna, Bihar.
             We turn ambition into execution.
           </p>
         </div>
 
-        <div className="overflow-hidden flex flex-col sm:flex-row gap-6 mt-4">
+        <div className="overflow-hidden flex flex-col sm:flex-row gap-6 mt-2">
           <div className="reveal-text">
             <button 
               onClick={openTalkToMark}
@@ -78,6 +84,18 @@ export const Hero = () => {
             >
               Book a Strategy Call
             </button>
+          </div>
+        </div>
+
+        <div className="overflow-hidden mt-8">
+          <div className="reveal-text flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-brand-text-muted">
+            <Link to="/locations/bihar" className="hover:text-brand-orange transition-colors underline-offset-4 hover:underline">Digital Marketing in Bihar</Link>
+            <span aria-hidden="true">•</span>
+            <Link to="/locations/patna" className="hover:text-brand-orange transition-colors underline-offset-4 hover:underline">Patna Agency HQ</Link>
+            <span aria-hidden="true">•</span>
+            <Link to="/services/social-media" className="hover:text-brand-orange transition-colors underline-offset-4 hover:underline">Social Media Agency</Link>
+            <span aria-hidden="true">•</span>
+            <Link to="/services/digital-marketing" className="hover:text-brand-orange transition-colors underline-offset-4 hover:underline">SEO & Performance Ads</Link>
           </div>
         </div>
       </div>

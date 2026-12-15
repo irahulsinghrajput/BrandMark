@@ -281,10 +281,12 @@ export const LocationPage = () => {
                 ))}
               </ol>
               <p className="mt-10 text-slate-600">
-                More to read: <Link className="text-orange-600 font-semibold hover:underline" to="/blog/digital-marketing-patna-guide" target="_blank" rel="noopener noreferrer">guide to digital marketing in Patna</Link>,{' '}
-                <Link className="text-orange-600 font-semibold hover:underline" to="/services/social-media">social media marketing</Link>,{' '}
-                <Link className="text-orange-600 font-semibold hover:underline" to="/services/web-development">website development</Link> and{' '}
-                <Link className="text-orange-600 font-semibold hover:underline" to="/portfolio">our work</Link>.
+                More to read:{' '}
+                <Link className="text-orange-600 font-semibold hover:underline" to="/blog/best-digital-marketing-company-bihar-patna-checklist" target="_blank" rel="noopener noreferrer">choosing a digital marketing company in Bihar</Link>,{' '}
+                <Link className="text-orange-600 font-semibold hover:underline" to="/blog/social-media-marketing-agency-bihar-growth-playbook" target="_blank" rel="noopener noreferrer">social media marketing in Bihar</Link>,{' '}
+                <Link className="text-orange-600 font-semibold hover:underline" to="/blog/digital-marketing-patna-guide" target="_blank" rel="noopener noreferrer">guide to digital marketing in Patna</Link>,{' '}
+                <Link className="text-orange-600 font-semibold hover:underline" to="/services/social-media">social media agency services</Link> and{' '}
+                <Link className="text-orange-600 font-semibold hover:underline" to="/services/web-development">website development</Link>.
               </p>
             </div>
           </div>
@@ -342,7 +344,7 @@ export const LocationPage = () => {
                 </div>
                 <div className="flex items-start gap-3 text-slate-300">
                   <MapPin className="w-4 h-4 text-orange-400 flex-shrink-0 mt-0.5" />
-                  <span>Gangotri, Buddha Colony, Patna - 800001</span>
+                  <span>Gangotri Sadan, Buddha Colony, Patna - 800001</span>
                 </div>
               </div>
             </div>

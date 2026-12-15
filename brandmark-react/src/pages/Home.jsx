@@ -37,8 +37,8 @@ export const Home = () => {
   return (
     <PageTransition>
       <SEO
-        title="BrandMark Solutions | Digital Marketing & Web Agency in Patna, Bihar"
-        description="BrandMark Media Solutions (BrandMark Solutions): digital marketing, social media, branding and website development agency in Buddha Colony, Patna, Bihar."
+        title="BrandMark Solutions | Digital Marketing Company & Social Media Agency in Patna, Bihar"
+        description="BrandMark Media Solutions Private Limited (BrandMark Solutions): full-stack digital marketing company, social media agency, SEO, branding and web development in Buddha Colony, Patna, Bihar."
         canonicalUrl="https://www.brandmarksolutions.site"
         schema={[
           {

@@ -3,12 +3,12 @@
 
 export const locationGuides = {
   patna: {
-    seoTitle: 'Best Digital Marketing Agency in Patna? How to Choose | BrandMark',
-    seoDescription: 'Looking for the best digital marketing agency in Patna? Use this checklist, then see how BrandMark in Buddha Colony handles SEO, ads, social and websites.',
-    h1: 'Digital Marketing Agency in Patna',
-    description: 'BrandMark Solutions is a digital marketing, social media, branding and website development agency in Buddha Colony, Patna.',
-    guideTitle: 'How to choose the best digital marketing agency in Patna',
-    guideIntro: 'There is no official ranking of agencies in Patna, and many "top 10" lists are written by agencies or sold as listings. Use these checks on every agency you speak to, including us.',
+    seoTitle: 'Digital Marketing Company & Agency in Patna, Bihar | BrandMark Solutions',
+    seoDescription: 'Looking for the best digital marketing company in Patna? BrandMark Media Solutions in Buddha Colony handles SEO, Google Maps, social media, Meta Ads and websites.',
+    h1: 'Digital Marketing Company & Agency in Patna',
+    description: 'BrandMark Media Solutions Private Limited (BrandMark Solutions) is a full-stack digital marketing company, social media agency, branding studio and website development team in Buddha Colony, Patna.',
+    guideTitle: 'How to choose the best digital marketing company in Patna',
+    guideIntro: 'There is no official ranking of agencies in Patna, and many "top 10" lists are written by agencies or sold as paid placements. Use these checks on every digital marketing company or social media agency you speak to, including us.',
     checks: [
       { title: 'Work you can verify', desc: 'Ask for live websites, pages or campaigns, and speak to a client if you can. Screenshots alone are not proof.' },
       { title: 'Accounts in your name', desc: 'Your domain, website, ad accounts, analytics and Google Business Profile should belong to you, even if the agency manages them.' },
@@ -19,33 +19,33 @@ export const locationGuides = {
       { title: 'Plain reports', desc: 'Reports should show enquiries and cost, including what did not work, and not only reach and likes.' }
     ],
     faqs: [
-      { q: 'Which is the best digital marketing agency in Patna?', a: 'It depends on your goal, budget and industry, and there is no official ranking. Shortlist two or three agencies, check live work, make sure accounts stay in your name and compare written scopes. BrandMark Solutions in Buddha Colony is one option, and we are happy to be compared.' },
-      { q: 'What services does BrandMark offer in Patna?', a: 'SEO and local SEO, Google and Meta ads, social media, website development, branding, photography, video production and influencer campaigns.' },
+      { q: 'Which is the best digital marketing company or agency in Patna?', a: 'It depends on your goal, budget and industry, and there is no official ranking. Shortlist two or three agencies, check live work, make sure accounts stay in your name and compare written scopes. BrandMark Media Solutions in Buddha Colony, Patna is one option, and we are happy to be compared.' },
+      { q: 'What services does BrandMark offer in Patna?', a: 'SEO and local SEO, Google Maps growth, Google and Meta ads, social media management and Reels production, website development, branding, photography, video production and influencer campaigns.' },
       { q: 'How much does digital marketing cost in Patna?', a: 'It depends on the services, the competition and how much content and advertising you need. Ad spend is paid to Google or Meta separately from agency fees. Ask for a written quote that shows both.' },
-      { q: 'Where is the BrandMark office?', a: 'Gangotri, Buddha Colony, Patna 800001. Call +91 70918 63003 or email contact@brandmarksolutions.site, 24×7. Please call before you visit.' }
+      { q: 'Where is the BrandMark office?', a: 'Gangotri Sadan, Buddha Colony, Patna 800001. Call +91 70918 63003 or email contact@brandmarksolutions.site, 24×7. Please call before you visit.' }
     ]
   },
   bihar: {
-    seoTitle: 'Best Digital Marketing Agency in Bihar? How to Choose | BrandMark',
-    seoDescription: 'How to choose the best digital marketing agency in Bihar: language, districts, tracking and ownership. BrandMark works across Bihar from Patna.',
-    h1: 'Digital Marketing Agency in Bihar',
-    description: 'BrandMark Solutions works with businesses and institutions across Bihar from its office in Patna, covering digital marketing, social media, websites, branding and video.',
-    guideTitle: 'How to choose the best digital marketing agency in Bihar',
-    guideIntro: 'Marketing across Bihar is different from marketing in one city. Customers in Gaya, Muzaffarpur, Bhagalpur or Darbhanga search in their own words and for their own area. Check these points before you choose.',
+    seoTitle: 'Digital Marketing Company & Social Media Agency in Bihar | BrandMark',
+    seoDescription: 'BrandMark Media Solutions is a Patna-based digital marketing company & social media agency serving all 38 districts of Bihar with SEO, Instagram Reels, Meta Ads and websites.',
+    h1: 'Digital Marketing Company & Social Media Agency in Bihar',
+    description: 'BrandMark Media Solutions works with businesses, hospitals, schools and retail brands across Bihar from its Buddha Colony office in Patna — uniting SEO, social media marketing, Reels, websites and performance ads.',
+    guideTitle: 'How to choose the best digital marketing & social media agency in Bihar',
+    guideIntro: 'Marketing across Bihar is different from marketing in a single metro city. Customers in Patna, Gaya, Muzaffarpur, Bhagalpur, Darbhanga, Purnia and Begusarai search in their own words and respond to relatable local content. Check these points before hiring any company.',
     checks: [
-      { title: 'Language', desc: 'Can the team write and speak to customers in Hindi, and use local words where they help?' },
-      { title: 'District by district plans', desc: 'Campaigns should be set by the areas you can really serve, with results shown for each one.' },
-      { title: 'Branches on Google Maps', desc: 'Every real branch needs its own correct profile. Fake addresses can get profiles suspended.' },
-      { title: 'Mobile first', desc: 'Pages must load quickly on ordinary phones and make calling or WhatsApp easy.' },
-      { title: 'On-site work', desc: 'Ask how shoots and visits outside Patna are planned and charged.' },
-      { title: 'Ownership', desc: 'Website, domain, ad accounts and data should stay in your name.' },
-      { title: 'Honest promises', desc: 'Avoid guaranteed rankings, bought followers and bought reviews. They can damage your business later.' }
+      { title: 'Hindi & regional social media fluency', desc: 'Can the social media team script, shoot and write Reels and posts in Hindi, English or Hinglish that feel authentic to Bihar audiences?' },
+      { title: 'District by district plans', desc: 'Campaigns should be set by the areas you can really serve, with enquiries tracked and reported separately.' },
+      { title: 'Verified branches on Google Maps', desc: 'Every real branch needs its own consistent name, address and phone number. Conflicting addresses or fake listings can suspend your profile.' },
+      { title: 'Mobile first speed', desc: 'Pages must load quickly on everyday 4G phones and make calling or WhatsApp enquiry effortless.' },
+      { title: 'On-site photography & Reels shoots', desc: 'Ask how commercial shoots and team visits outside Patna are planned and priced upfront.' },
+      { title: 'Full account ownership', desc: 'Your website, domain, Instagram/Meta ad account, Google Ads and analytics stay registered in your business name.' },
+      { title: 'Honest promises & real leads', desc: 'Avoid guaranteed Google rankings, bought followers and fake reviews. Real enquiries and revenue are what matter.' }
     ],
     faqs: [
-      { q: 'Which is the best digital marketing agency in Bihar?', a: 'There is no official ranking. Compare agencies on work you can verify, language, tracking, ownership of accounts and a written scope. BrandMark Solutions is based in Patna and works across Bihar.' },
-      { q: 'Do you work outside Patna?', a: 'Yes. Websites, ads, SEO and social media are managed online for businesses anywhere in Bihar, and shoots or visits are arranged when needed.' },
-      { q: 'Can one campaign cover all of Bihar?', a: 'It can, but it usually works better to start with the districts you can serve well, measure enquiries and then expand.' },
-      { q: 'Do you create content in Hindi?', a: 'Yes, we write in Hindi, English or a mix, depending on your customers.' }
+      { q: 'Which is the best digital marketing company in Bihar?', a: 'There is no official ranking. Evaluate agencies on verifiable client websites, transparent pricing, Google Maps expertise, account ownership and lead tracking. BrandMark Media Solutions is headquartered in Buddha Colony, Patna and serves clients across Bihar.' },
+      { q: 'Do you work as a social media agency across Bihar?', a: 'Yes. We manage Instagram, Facebook, YouTube Shorts and LinkedIn for brands across Bihar — handling monthly content calendars, in-house Reels shoots, graphic design, influencer collaborations and Meta lead ads.' },
+      { q: 'Do you serve cities outside Patna?', a: 'Yes. SEO, Meta Ads, Google Ads, social media and web development are managed seamlessly for businesses in Gaya, Muzaffarpur, Darbhanga, Bhagalpur, Purnia, Begusarai and other districts, with scheduled on-site shoots when needed.' },
+      { q: 'Do you create marketing content in Hindi?', a: 'Yes, our copywriting and video production team creates campaigns in Hindi, English or bilingual Hinglish depending on your customers.' }
     ]
   }
 };

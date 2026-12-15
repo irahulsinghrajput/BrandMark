@@ -4,8 +4,8 @@ import locations from '../data/locations.json';
 import industries from '../data/industries.json';
 
 export const RelatedLinks = ({ currentId }) => {
-  // Same links on every build: the main location pages first, then the next entries in the list
-  const locationKeys = ['patna', 'bihar', 'muzaffarpur', 'gaya'].filter(k => locations[k] && k !== currentId);
+  // Same links on every build: focus authority on the verified Patna & Bihar pages
+  const locationKeys = ['patna', 'bihar'].filter(k => locations[k] && k !== currentId);
   const industryKeys = Object.keys(industries).filter(k => k !== 'default' && k !== currentId);
   const start = Math.max(0, Object.keys(industries).filter(k => k !== 'default').indexOf(currentId));
   const selectedLocations = locationKeys.slice(0, 2);

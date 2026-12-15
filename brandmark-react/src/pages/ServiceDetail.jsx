@@ -206,7 +206,7 @@ export const ServiceDetail = () => {
           <div className="bg-brand-navy rounded-3xl p-10 md:p-16 text-center shadow-2xl">
             <h2 className="text-3xl md:text-5xl font-extrabold text-white mb-6">Talk to our Patna team</h2>
             <p className="text-xl text-gray-300 font-light mb-10 max-w-2xl mx-auto">
-              Tell us what you need and we will reply with clear next steps. Office: Gangotri, Buddha Colony, Patna 800001.
+              Tell us what you need and we will reply with clear next steps. Office: Gangotri Sadan, Buddha Colony, Patna 800001.
             </p>
             <Link
               to="/contact"
