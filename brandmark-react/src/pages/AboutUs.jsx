@@ -84,6 +84,19 @@ export const AboutUs = () => {
         
         {/* Hero Section */}
         <section className="relative min-h-[60vh] flex items-center justify-center overflow-hidden bg-brand-bg-light">
+          {/* Motherboard / Circuit Tech Backdrop */}
+          <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
+            <img
+              src="/images/about-hero-circuit.jpg"
+              alt=""
+              aria-hidden="true"
+              loading="eager"
+              fetchPriority="high"
+              className="w-full h-full object-cover object-center opacity-80"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-brand-bg-light/55 via-brand-bg-light/20 to-brand-bg-light/70"></div>
+          </div>
+
           <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-10 pointer-events-none">
             <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-orange rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
             <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-brand-navy rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
