@@ -90,8 +90,9 @@ export const AboutUs = () => {
           </div>
 
           <div className="relative max-w-7xl mx-auto px-6 text-center z-10 py-20 fade-in-section">
-            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 text-brand-navy">
-              BrandMark Media Solutions Private Limited
+            <h1 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight mb-6 text-brand-navy leading-tight">
+              <span className="block md:whitespace-nowrap">BrandMark Media Solutions</span>{' '}
+              <span className="block">Private Limited</span>
             </h1>
             <p className="mt-4 max-w-2xl mx-auto text-xl text-brand-text-muted font-light">
               Building brands and growth systems for global markets.
