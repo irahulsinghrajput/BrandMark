@@ -208,10 +208,10 @@ export const serviceContent = {
 
   'influencer-marketing': {
     title: 'Influencer Marketing',
-    h1: 'Influencer Marketing Agency in Patna, Bihar',
-    seoTitle: 'Influencer Marketing Agency in Patna, Bihar | BrandMark',
-    seoDescription: 'Creator and influencer campaigns in Patna and Bihar: shortlisting, briefs, shoots, disclosure and reporting for local and regional brands.',
-    subtitle: 'Creator campaigns for local and regional brands, from shortlisting to reporting.',
+    h1: 'Influencer Marketing Company & Agency in Bihar & Patna',
+    seoTitle: 'Influencer Marketing Company & Agency in Bihar & Patna | BrandMark',
+    seoDescription: 'Creator and influencer marketing company in Bihar & Patna: shortlisting vetted regional creators, studio briefs, shoots, ASCI disclosure and tracked ROI.',
+    subtitle: 'Creator campaigns across Patna and Bihar, from vetted shortlisting and Reels shoots to tracked ROI.',
     intro: [
       'A recommendation from a creator people already follow can introduce your business to the right area quickly, if the creator suits your customers and the content feels genuine.',
       'We plan and manage creator campaigns in Patna and across Bihar: who to work with, what to ask for, how to disclose it and how to measure it.'
@@ -236,7 +236,7 @@ export const serviceContent = {
       { q: 'Does influencer content need to be labelled?', a: 'Yes. Paid or gifted promotions should be clearly disclosed under advertising guidelines in India.' },
       { q: 'Can we reuse the videos in our ads?', a: 'Yes, if usage rights are agreed with the creator in advance. We include this in the brief.' }
     ],
-    blogs: ['dominate-social-media-2026', 'restaurant-marketing-cloud-kitchen-growth-patna', 'salon-luxury-bridal-makeup-marketing-patna'],
+    blogs: ['best-influencer-marketing-company-in-bihar-creator-playbook', 'best-influencer-marketing-company-in-patna-store-launches', 'micro-influencers-vs-celebrity-creators-patna-bihar-budget-guide'],
     related: ['social-media', 'videography', 'performance-marketing']
   }
 };
