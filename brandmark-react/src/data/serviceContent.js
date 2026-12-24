@@ -243,5 +243,6 @@ export const serviceContent = {
 
 export const serviceNames = {
   ...Object.fromEntries(Object.entries(serviceContent).map(([id, s]) => [id, s.title])),
-  'performance-marketing': 'Performance Marketing'
+  'performance-marketing': 'Performance Marketing',
+  'live-event-wall': 'Live Event Wall'
 };

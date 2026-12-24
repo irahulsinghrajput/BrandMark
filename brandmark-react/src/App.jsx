@@ -23,6 +23,7 @@ const Home = lazy(() => import('./pages/Home').then(module => ({ default: module
 const AboutUs = lazy(() => import('./pages/AboutUs').then(module => ({ default: module.AboutUs })));
 const ServicesHub = lazy(() => import('./pages/ServicesHub').then(module => ({ default: module.ServicesHub })));
 const PerformanceMarketing = lazy(() => import('./pages/PerformanceMarketing').then(module => ({ default: module.PerformanceMarketing })));
+const LiveEventWall = lazy(() => import('./pages/LiveEventWall').then(module => ({ default: module.LiveEventWall })));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail').then(module => ({ default: module.ServiceDetail })));
 const Portfolio = lazy(() => import('./pages/Portfolio').then(module => ({ default: module.Portfolio })));
 const BlogDirectory = lazy(() => import('./pages/BlogDirectory'));
@@ -144,6 +145,7 @@ function App() {
                 <Route path="/about" element={<AboutUs />} />
                 <Route path="/services" element={<ServicesHub />} />
                 <Route path="/services/performance-marketing" element={<PerformanceMarketing />} />
+                <Route path="/services/live-event-wall" element={<LiveEventWall />} />
                 <Route path="/services/:serviceId" element={<ServiceDetail />} />
                 <Route path="/portfolio" element={<Portfolio />} />
                 <Route path="/blog" element={<BlogDirectory />} />

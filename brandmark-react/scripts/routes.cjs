@@ -10,7 +10,7 @@ const keys = (o) => Object.keys(o).filter((k) => k !== 'default');
 const staticRoutes = ['/', '/about', '/services', '/portfolio', '/industries', '/careers',
   '/courses', '/contact', '/leads', '/leads/post', '/privacy-policy', '/terms-of-service'];
 const serviceRoutes = ['digital-marketing', 'performance-marketing', 'web-development', 'brand-identity',
-  'social-media', 'photography', 'videography', 'influencer-marketing'].map((s) => `/services/${s}`);
+  'social-media', 'photography', 'videography', 'influencer-marketing', 'live-event-wall'].map((s) => `/services/${s}`);
 // Index only the verified cornerstone regional pages (Patna HQ & Bihar); thin satellite city URLs 301-redirect in vercel.json.
 const locationRoutes = ['/locations/patna', '/locations/bihar'];
 const industryRoutes = keys(load('industries.json', {})).map((k) => `/industries/${k}`);

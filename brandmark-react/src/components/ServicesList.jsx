@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { useModal } from '../contexts/ModalContext';
 
 export const ServicesList = () => {
@@ -49,6 +50,14 @@ export const ServicesList = () => {
       price: 'Starting from ₹50,000 / day',
       tags: ['Wedding & Pre-Wedding', 'Corporate Conferences', 'Events & Birthdays', 'Servicing: UP, Delhi NCR, Bihar'],
       desc: 'High-end visual storytelling for your most important moments. From cinematic pre-wedding narratives and grand wedding celebrations to professional corporate conference coverage and private events. We deploy industry-leading gear and creative direction across UP, Delhi NCR, and Bihar to capture memories that scale.'
+    },
+    {
+      id: 'live-event-wall',
+      title: 'Live Event Wall',
+      price: 'Custom quote for your event',
+      tags: ['Weddings', 'School Functions', 'Expos', 'QR Photo Sharing'],
+      desc: 'Guests scan a QR code and their photos, videos and messages appear live on your big screen, after you approve them.',
+      link: { to: '/services/live-event-wall', label: 'Try the live demo' }
     }
   ];
 
@@ -141,6 +150,11 @@ export const ServicesList = () => {
                             Start a project 
                             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
                           </button>
+                          {service.link && (
+                            <Link to={service.link.to} className="inline-block mt-6 sm:mt-0 sm:ml-8 text-lg font-bold text-[#0B2C4D] underline underline-offset-4 hover:text-orange-600">
+                              {service.link.label}
+                            </Link>
+                          )}
                         </div>
                       </div>
                     </motion.div>

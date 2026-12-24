@@ -23,7 +23,7 @@ export const ServicesHub = () => {
     <PageTransition>
       <SEO 
         title="Digital Marketing, Web & Creative Services in Patna | BrandMark"
-        description="Digital marketing, SEO, social media, website development, branding, photography, video and influencer services in Patna and across Bihar."
+        description="Digital marketing, SEO, social media, website development, branding, photography, video, influencer and live event wall services in Patna and across Bihar."
         canonicalUrl="https://www.brandmarksolutions.site/services"
         schema={[
           {
