@@ -111,7 +111,7 @@ export const ServicesHub = () => {
             <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {Object.entries(serviceNames).map(([id, name]) => (
                 <li key={id}>
-                  <Link to={`/services/${id}`} className="block h-full bg-white border border-brand-border-light rounded-2xl p-5 font-semibold text-brand-navy hover:border-brand-orange hover:text-brand-orange transition-colors">{name}</Link>
+                  <Link to={`/services/${id}`} data-cursor="service-card" className="block h-full bg-white border border-brand-border-light rounded-2xl p-5 font-semibold text-brand-navy hover:border-brand-orange hover:text-brand-orange transition-colors">{name}</Link>
                 </li>
               ))}
             </ul>

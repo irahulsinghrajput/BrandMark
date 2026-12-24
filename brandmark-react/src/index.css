@@ -28,10 +28,11 @@ body::-webkit-scrollbar {
   display: none;
 }
 
-/* Custom Magnetic Cursor hidden on touch devices */
-@media (hover: none) and (pointer: coarse) {
-  .custom-cursor {
-    display: none !important;
+/* Custom BrandMark Orange Arrow Cursor enabled only on desktop fine-pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
   }
 }
 

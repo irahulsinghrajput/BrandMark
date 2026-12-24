@@ -88,6 +88,7 @@ export const ServicesList = () => {
             return (
               <div 
                 key={service.id}
+                data-cursor="service-card"
                 className="group border-b border-[#0B2C4D]/10 transition-colors duration-500"
                 onMouseEnter={() => setHoveredIndex(index)}
                 onMouseLeave={() => setHoveredIndex(null)}
