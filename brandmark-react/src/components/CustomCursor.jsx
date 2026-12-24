@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const TIP_OFFSET_X = '-98.5%';
-const TIP_OFFSET_Y = '-0.5%';
+const TIP_OFFSET_X = '-16.4%';
+const TIP_OFFSET_Y = '-1.2%';
 const LERP_FACTOR = 0.45;
 const SETTLE_THRESHOLD = 0.15;
 
@@ -198,15 +198,15 @@ export const CustomCursor = () => {
       }}
     >
       <img
-        src="/brandmark_orange_arrow_transparent.png"
+        src="/brandmark_cursor_arrow.png"
         alt=""
         draggable={false}
         style={{
-          width: '28px',
+          width: '34px',
           height: 'auto',
           display: 'block',
           userSelect: 'none',
-          transformOrigin: '98.5% 0.5%',
+          transformOrigin: '16.4% 1.2%',
           transform: `scale(${scale})`,
           filter,
           transition: reducedMotion

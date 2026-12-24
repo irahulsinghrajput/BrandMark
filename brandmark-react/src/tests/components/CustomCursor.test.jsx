@@ -43,9 +43,9 @@ describe('CustomCursor Component', () => {
     const cursor = screen.getByTestId('brandmark-custom-cursor');
     const img = cursor.querySelector('img');
     expect(img).not.toBeNull();
-    expect(img.getAttribute('src')).toBe('/brandmark_orange_arrow_transparent.png');
+    expect(img.getAttribute('src')).toBe('/brandmark_cursor_arrow.png');
     expect(cursor.style.pointerEvents).toBe('none');
-    expect(img.style.transformOrigin).toBe('98.5% 0.5%');
+    expect(img.style.transformOrigin).toBe('16.4% 1.2%');
 
     // Hover button
     fireEvent.mouseMove(screen.getByText('CTA Button'), { clientX: 120, clientY: 80 });
