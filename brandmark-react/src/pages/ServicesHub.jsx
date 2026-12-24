@@ -3,14 +3,17 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PageTransition } from '../components/PageTransition';
 import { ServicesList } from '../components/ServicesList';
+import { ServicesHeroGraphics } from '../components/ServicesHeroGraphics';
 import { SEO } from '../components/SEO';
 import { Link } from 'react-router-dom';
 import { serviceNames } from '../data/serviceContent';
+import { useModal } from '../contexts/ModalContext';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export const ServicesHub = () => {
   const heroRef = useRef(null);
+  const { openStrategyModal, openTalkToMark } = useModal();
 
   useEffect(() => {
     gsap.fromTo('.services-hub-title', 
@@ -67,18 +70,42 @@ export const ServicesHub = () => {
       <div className="pt-20">
         
         {/* Hub Hero */}
-        <section ref={heroRef} className="relative min-h-[50vh] flex items-center justify-center overflow-hidden bg-brand-bg-light border-b border-brand-border-light">
+        <section ref={heroRef} className="relative flex items-center overflow-hidden bg-brand-bg-light border-b border-brand-border-light py-14 md:py-20">
           <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
             <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-orange rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
           </div>
 
-          <div className="relative max-w-7xl mx-auto px-6 text-center z-10 py-20">
-            <h1 className="services-hub-title text-5xl md:text-7xl font-extrabold tracking-tight mb-6 text-brand-navy">
-              Our <span className="text-brand-orange">Services</span>
-            </h1>
-            <p className="services-hub-title mt-4 max-w-2xl mx-auto text-xl text-brand-text-muted font-light delay-100">
-              Digital marketing, websites, branding and creative production for businesses in Patna, across Bihar and beyond.
-            </p>
+          <div className="relative max-w-7xl mx-auto px-6 z-10 w-full">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              {/* Left Column: Existing Heading, Description & CTAs (~50% on desktop) */}
+              <div className="lg:col-span-6 text-center lg:text-left">
+                <h1 className="services-hub-title text-5xl md:text-6xl xl:text-7xl font-extrabold tracking-tight mb-6 text-brand-navy">
+                  Our <span className="text-brand-orange">Services</span>
+                </h1>
+                <p className="services-hub-title mt-4 max-w-xl mx-auto lg:mx-0 text-xl text-brand-text-muted font-light delay-100">
+                  Digital marketing, websites, branding and creative production for businesses in Patna, across Bihar and beyond.
+                </p>
+                <div className="services-hub-title mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                  <button
+                    onClick={openStrategyModal}
+                    className="px-7 py-3.5 bg-brand-orange text-white font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-brand-orange-dark transition-all duration-300 shadow-lg hover:shadow-[0_0_20px_rgba(242,106,33,0.4)]"
+                  >
+                    Book a Strategy Call
+                  </button>
+                  <button
+                    onClick={openTalkToMark}
+                    className="px-7 py-3.5 bg-white border border-brand-navy/20 text-brand-navy font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-brand-navy hover:text-white transition-all duration-300 shadow-sm"
+                  >
+                    Talk to Mark
+                  </button>
+                </div>
+              </div>
+
+              {/* Right Column: Animated BrandMark Vector Graphics (~50% on desktop, stacked cleanly below on mobile) */}
+              <div className="lg:col-span-6 w-full">
+                <ServicesHeroGraphics />
+              </div>
+            </div>
           </div>
         </section>
 
