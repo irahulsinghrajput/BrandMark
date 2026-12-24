@@ -70,43 +70,36 @@ export const ServicesHub = () => {
       <div className="pt-20">
         
         {/* Hub Hero */}
-        <section ref={heroRef} className="relative flex items-center overflow-hidden bg-brand-bg-light border-b border-brand-border-light py-14 md:py-20">
-          <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-20 pointer-events-none">
+        <section ref={heroRef} className="relative min-h-[55vh] flex flex-col items-center justify-center overflow-hidden bg-brand-bg-light border-b border-brand-border-light py-20 px-6">
+          <div className="absolute top-0 left-0 w-full h-full overflow-hidden opacity-15 pointer-events-none">
             <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-orange rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
+            <div className="absolute top-1/3 right-1/4 w-96 h-96 bg-brand-navy rounded-full mix-blend-multiply filter blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
           </div>
 
-          <div className="relative max-w-7xl mx-auto px-6 z-10 w-full">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              {/* Left Column: Existing Heading, Description & CTAs (~50% on desktop) */}
-              <div className="lg:col-span-6 text-center lg:text-left">
-                <h1 className="services-hub-title text-5xl md:text-6xl xl:text-7xl font-extrabold tracking-tight mb-6 text-brand-navy">
-                  Our <span className="text-brand-orange">Services</span>
-                </h1>
-                <p className="services-hub-title mt-4 max-w-xl mx-auto lg:mx-0 text-xl text-brand-text-muted font-light delay-100">
-                  Digital marketing, websites, branding and creative production for businesses in Patna, across Bihar and beyond.
-                </p>
-                <div className="services-hub-title mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                  <button
-                    onClick={openStrategyModal}
-                    className="px-7 py-3.5 bg-brand-orange text-white font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-brand-orange-dark transition-all duration-300 shadow-lg hover:shadow-[0_0_20px_rgba(242,106,33,0.4)]"
-                  >
-                    Book a Strategy Call
-                  </button>
-                  <button
-                    onClick={openTalkToMark}
-                    className="px-7 py-3.5 bg-white border border-brand-navy/20 text-brand-navy font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-brand-navy hover:text-white transition-all duration-300 shadow-sm"
-                  >
-                    Talk to Mark
-                  </button>
-                </div>
-              </div>
-
-              {/* Right Column: Animated BrandMark Vector Graphics (~50% on desktop, stacked cleanly below on mobile) */}
-              <div className="lg:col-span-6 w-full">
-                <ServicesHeroGraphics />
-              </div>
+          <div className="relative max-w-3xl mx-auto text-center z-10">
+            <h1 className="services-hub-title text-5xl md:text-7xl font-extrabold tracking-tight mb-6 text-brand-navy">
+              Our <span className="text-brand-orange">Services</span>
+            </h1>
+            <p className="services-hub-title mt-4 max-w-2xl mx-auto text-xl text-brand-text-muted font-light delay-100">
+              Digital marketing, websites, branding and creative production for businesses in Patna, across Bihar and beyond.
+            </p>
+            <div className="services-hub-title mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+              <button
+                onClick={openStrategyModal}
+                className="px-7 py-3.5 bg-brand-orange text-white font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-brand-orange-dark transition-all duration-300 shadow-lg hover:shadow-[0_0_20px_rgba(242,106,33,0.4)]"
+              >
+                Book a Strategy Call
+              </button>
+              <button
+                onClick={openTalkToMark}
+                className="px-7 py-3.5 bg-white border border-brand-navy/20 text-brand-navy font-bold uppercase tracking-wider text-sm rounded-xl hover:bg-brand-navy hover:text-white transition-all duration-300 shadow-sm"
+              >
+                Talk to Mark
+              </button>
             </div>
           </div>
+
+          <ServicesHeroGraphics />
         </section>
 
         {/* Reusing the Services component which has the cards and GSAP logic */}
