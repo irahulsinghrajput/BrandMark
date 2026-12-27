@@ -2,10 +2,12 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 // A small working model of the Live Event Wall. Everything stays in the visitor's browser: nothing is uploaded.
 const BIG_MS = 5000;
+// BrandMark colours only. ink = text on the frame; notes = [background, text] of the two kinds of message card.
+const NAVY = '#0B2C4D', ORANGE = '#F26A21', WHITE = '#FFFFFF';
 const themes = [
-  { id: 'wedding', label: 'Wedding', title: 'Your Wedding', tag: '#YourWedding', frame: '#7A1230', accent: '#F2C14E', bg: '#FFF4E3', words: ['Congratulations to the lovely couple!', 'Shaadi mubarak!'] },
-  { id: 'school', label: 'School function', title: 'Your Annual Day', tag: '#YourAnnualDay', frame: '#0F5C4D', accent: '#FFD15C', bg: '#F1FAF4', words: ['So proud of all the students!', 'What a performance!'] },
-  { id: 'brand', label: 'Brand event', title: 'Your Brand Launch', tag: '#YourBrand', frame: '#0B2C4D', accent: '#F26A21', bg: '#F4F6F8', words: ['Loved the launch!', 'Best stall at the expo!'] }
+  { id: 'wedding', label: 'Wedding', title: 'Your Wedding', tag: '#YourWedding', frame: ORANGE, ink: NAVY, bg: '#FFF3EC', notes: [[NAVY, WHITE], [ORANGE, NAVY]], words: ['Congratulations to the lovely couple!', 'Shaadi mubarak!'] },
+  { id: 'school', label: 'School function', title: 'Your Annual Day', tag: '#YourAnnualDay', frame: WHITE, ink: NAVY, bg: NAVY, notes: [[WHITE, NAVY], ['#D6E4F2', NAVY]], words: ['So proud of all the students!', 'What a performance!'] },
+  { id: 'brand', label: 'Brand event', title: 'Your Brand Launch', tag: '#YourBrand', frame: NAVY, ink: WHITE, bg: '#F4F6F8', notes: [[NAVY, WHITE], [ORANGE, NAVY]], words: ['Loved the launch!', 'Best stall at the expo!'] }
 ];
 const pic = (name, w, h) => ({ src: `/images/live-wall/${name}.webp`, w, h });
 const mandap = pic('mandap', 560, 420), bride = pic('bride', 420, 540), camera = pic('camera', 520, 390), banquet = pic('banquet', 420, 520), saree = pic('saree', 520, 420), store = pic('store', 420, 520), studio = pic('studio', 520, 400);
@@ -20,10 +22,12 @@ const samples = (theme, photos = photoSets[theme.id]) => [
   { id: 's6', photo: photos[4], name: 'Guest 7' }
 ];
 
-const Card = ({ post, theme, big, tone }) => (
+const Card = ({ post, theme, big, tone }) => {
+  const [background, color] = post.photo ? [WHITE, NAVY] : theme.notes[tone ? 1 : 0];
+  return (
   <div
     className={`shadow-md ${big ? 'p-3 max-w-[86%]' : 'p-1.5 mb-3'}`}
-    style={post.photo ? { background: '#fff', color: '#0B2C4D' } : tone ? { background: theme.accent, color: '#0B2C4D' } : { background: theme.frame, color: '#fff' }}
+    style={{ background, color }}
   >
     {post.photo && (
       <img src={post.photo.src} width={post.photo.w} height={post.photo.h} alt="" className={big ? 'block mx-auto w-auto max-w-full max-h-[150px] sm:max-h-[250px]' : 'block w-full h-auto'} />
@@ -35,7 +39,8 @@ const Card = ({ post, theme, big, tone }) => (
       </div>
     )}
   </div>
-);
+  );
+};
 
 export const LiveWallDemo = () => {
   const [themeId, setThemeId] = useState('wedding');
@@ -108,17 +113,17 @@ export const LiveWallDemo = () => {
       <style>{`@keyframes lw-up{to{transform:translateY(-50%)}}@keyframes lw-pop{from{transform:scale(.8) rotate(-4deg);opacity:0}}`}</style>
 
       <div className="lg:col-span-8">
-        <div ref={wallRef} className="rounded-2xl p-2 sm:p-3 shadow-2xl" style={{ background: theme.frame }}>
-          <div className="flex items-baseline justify-between gap-3 px-2 pb-2 text-white">
+        <div ref={wallRef} className="rounded-2xl p-2 sm:p-3 shadow-2xl" style={{ background: theme.frame, color: theme.ink }}>
+          <div className="flex items-baseline justify-between gap-3 px-2 pb-2">
             <p className="font-extrabold text-lg sm:text-2xl leading-tight">{theme.title}</p>
-            <p className="text-xs sm:text-base font-semibold" style={{ color: theme.id === 'brand' ? '#fff' : theme.accent }}>{theme.tag}</p>
+            <p className="text-xs sm:text-base font-semibold">{theme.tag}</p>
           </div>
           <div className="flex gap-2 sm:gap-3">
             <div className="relative flex-1 h-[300px] sm:h-[430px] overflow-hidden rounded-lg" style={{ background: theme.bg }}>
-              <div className="flex gap-2 sm:gap-3 px-2 sm:px-3" aria-hidden="true">
+              <div className="flex items-start gap-2 sm:gap-3 px-2 sm:px-3" aria-hidden="true">
                 {columns.map((col, c) => (
-                  <div key={c} className={`flex-1 min-w-0 ${c === 2 ? 'hidden sm:block' : ''}`} style={{ animation: `lw-up ${26 + c * 7}s linear infinite ${c === 1 ? 'reverse' : 'normal'}`, animationPlayState: moving && !big ? 'running' : 'paused' }}>
-                    {[0, 1, 2, 3].map((n) => col.map((p, i) => <Card key={`${n}-${p.id}`} post={p} theme={theme} tone={(i + c) % 2 === 1} />))}
+                  <div key={c} className={`flex-1 min-w-0 ${c === 2 ? 'hidden sm:block' : ''}`} style={{ animation: `lw-up ${39 + c * 10}s linear infinite ${c === 1 ? 'reverse' : 'normal'}`, animationPlayState: moving && !big ? 'running' : 'paused' }}>
+                    {[0, 1, 2, 3, 4, 5].map((n) => col.map((p, i) => <Card key={`${n}-${p.id}`} post={p} theme={theme} tone={(i + c) % 2 === 1} />))}
                   </div>
                 ))}
               </div>
@@ -128,7 +133,7 @@ export const LiveWallDemo = () => {
                 </div>
               )}
             </div>
-            <div className="hidden sm:flex w-32 flex-col items-center justify-center text-center text-white gap-3">
+            <div className="hidden sm:flex w-32 flex-col items-center justify-center text-center gap-3">
               <p className="font-bold leading-tight">Scan to share your photo</p>
               <img src="/images/live-wall/qr.svg" width="116" height="116" alt="Sample QR code that opens this page" className="bg-white p-2 rounded-lg w-full h-auto" />
             </div>
