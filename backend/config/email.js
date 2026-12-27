@@ -247,6 +247,8 @@ const sendQuoteAutoReply = async ({ email, name, serviceLabel, quoteDisplay, mar
 };
 
 module.exports = {
+    createClientTransporter,
+    createInternalTransporter,
     sendContactEmail,
     sendContactAutoReply,
     sendCareerEmail,

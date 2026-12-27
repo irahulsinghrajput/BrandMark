@@ -11,6 +11,8 @@ export const Navbar = () => {
   const { openStrategyModal, openTalkToMark } = useModal();
   const isCoursesPage = location.pathname === '/courses';
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  // This page starts with a navy picture area, where the usual see-through menu could not be read.
+  const needsWhiteBar = location.pathname.startsWith('/services/live-event-wall') && !isMobileMenuOpen;
 
   useEffect(() => {
     let lastScrollY = window.scrollY;
@@ -65,7 +67,7 @@ export const Navbar = () => {
         initial={{ y: -100, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="fixed w-full z-[100] transition-colors backdrop-blur-md top-0 shadow-sm"
+        className={`fixed w-full z-[100] transition-colors backdrop-blur-md top-0 shadow-sm ${needsWhiteBar ? '!bg-white/95' : ''}`}
       >
         <div className="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
           <Link to="/" className="flex items-center gap-3 relative z-[110]">

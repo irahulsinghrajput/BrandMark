@@ -24,6 +24,12 @@ const AboutUs = lazy(() => import('./pages/AboutUs').then(module => ({ default: 
 const ServicesHub = lazy(() => import('./pages/ServicesHub').then(module => ({ default: module.ServicesHub })));
 const PerformanceMarketing = lazy(() => import('./pages/PerformanceMarketing').then(module => ({ default: module.PerformanceMarketing })));
 const LiveEventWall = lazy(() => import('./pages/LiveEventWall').then(module => ({ default: module.LiveEventWall })));
+const LiveWallBuy = lazy(() => import('./pages/livewall/LiveWallBuy').then(module => ({ default: module.LiveWallBuy })));
+const LiveWallPortal = lazy(() => import('./pages/livewall/LiveWallPortal').then(module => ({ default: module.LiveWallPortal })));
+const LiveWallGuest = lazy(() => import('./pages/livewall/LiveWallGuest').then(module => ({ default: module.LiveWallGuest })));
+const LiveWallScreen = lazy(() => import('./pages/livewall/LiveWallScreen').then(module => ({ default: module.LiveWallScreen })));
+const LiveWallApprove = lazy(() => import('./pages/livewall/LiveWallApprove').then(module => ({ default: module.LiveWallApprove })));
+const LiveWallSign = lazy(() => import('./pages/livewall/LiveWallSign').then(module => ({ default: module.LiveWallSign })));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail').then(module => ({ default: module.ServiceDetail })));
 const Portfolio = lazy(() => import('./pages/Portfolio').then(module => ({ default: module.Portfolio })));
 const BlogDirectory = lazy(() => import('./pages/BlogDirectory'));
@@ -114,7 +120,8 @@ function App() {
   }, [location.pathname, location.search, lenis]);
 
   // Hide Navbar/Footer on dashboard route for immersive experience
-  const isDashboard = location.pathname.startsWith('/dashboard');
+  // The Live Event Wall's portal, guest page and big screen also stand alone; only its buying page has the site menu.
+  const isDashboard = location.pathname.startsWith('/dashboard') || /^\/live-wall\/(?!buy)/.test(location.pathname);
 
   return (
     <HelmetProvider>
@@ -146,6 +153,12 @@ function App() {
                 <Route path="/services" element={<ServicesHub />} />
                 <Route path="/services/performance-marketing" element={<PerformanceMarketing />} />
                 <Route path="/services/live-event-wall" element={<LiveEventWall />} />
+                <Route path="/live-wall/buy" element={<LiveWallBuy />} />
+                <Route path="/live-wall/portal" element={<LiveWallPortal />} />
+                <Route path="/live-wall/e/:code" element={<LiveWallGuest />} />
+                <Route path="/live-wall/screen/:code" element={<LiveWallScreen />} />
+                <Route path="/live-wall/approve" element={<LiveWallApprove />} />
+                <Route path="/live-wall/sign/:code" element={<LiveWallSign />} />
                 <Route path="/services/:serviceId" element={<ServiceDetail />} />
                 <Route path="/portfolio" element={<Portfolio />} />
                 <Route path="/blog" element={<BlogDirectory />} />

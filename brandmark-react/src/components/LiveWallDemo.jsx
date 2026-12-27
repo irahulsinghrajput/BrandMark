@@ -1,13 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { looks, NAVY, WHITE } from '../data/liveWallLooks';
 
 // A small working model of the Live Event Wall. Everything stays in the visitor's browser: nothing is uploaded.
 const BIG_MS = 5000;
-// BrandMark colours only. ink = text on the frame; notes = [background, text] of the two kinds of message card.
-const NAVY = '#0B2C4D', ORANGE = '#F26A21', WHITE = '#FFFFFF';
 const themes = [
-  { id: 'wedding', label: 'Wedding', title: 'Your Wedding', tag: '#YourWedding', frame: ORANGE, ink: NAVY, bg: '#FFF3EC', notes: [[NAVY, WHITE], [ORANGE, NAVY]], words: ['Congratulations to the lovely couple!', 'Shaadi mubarak!'] },
-  { id: 'school', label: 'School function', title: 'Your Annual Day', tag: '#YourAnnualDay', frame: WHITE, ink: NAVY, bg: NAVY, notes: [[WHITE, NAVY], ['#D6E4F2', NAVY]], words: ['So proud of all the students!', 'What a performance!'] },
-  { id: 'brand', label: 'Brand event', title: 'Your Brand Launch', tag: '#YourBrand', frame: NAVY, ink: WHITE, bg: '#F4F6F8', notes: [[NAVY, WHITE], [ORANGE, NAVY]], words: ['Loved the launch!', 'Best stall at the expo!'] }
+  { id: 'wedding', title: 'Your Wedding', tag: '#YourWedding', ...looks.orange, label: 'Wedding', words: ['Congratulations to the lovely couple!', 'Shaadi mubarak!'] },
+  { id: 'school', title: 'Your Annual Day', tag: '#YourAnnualDay', ...looks.white, label: 'School function', words: ['So proud of all the students!', 'What a performance!'] },
+  { id: 'brand', title: 'Your Brand Launch', tag: '#YourBrand', ...looks.navy, label: 'Brand event', words: ['Loved the launch!', 'Best stall at the expo!'] }
 ];
 const pic = (name, w, h) => ({ src: `/images/live-wall/${name}.webp`, w, h });
 const mandap = pic('mandap', 560, 420), bride = pic('bride', 420, 540), camera = pic('camera', 520, 390), banquet = pic('banquet', 420, 520), saree = pic('saree', 520, 420), store = pic('store', 420, 520), studio = pic('studio', 520, 400);
