@@ -52,12 +52,12 @@ export const ServicesList = () => {
       desc: 'High-end visual storytelling for your most important moments. From cinematic pre-wedding narratives and grand wedding celebrations to professional corporate conference coverage and private events. We deploy industry-leading gear and creative direction across UP, Delhi NCR, and Bihar to capture memories that scale.'
     },
     {
-      id: 'live-event-wall',
-      title: 'Live Event Wall',
+      id: 'live-social-wall',
+      title: 'Live Social Wall',
       price: '₹30,000 + GST per event',
       tags: ['Weddings', 'School Functions', 'Expos', 'QR Photo Sharing'],
       desc: 'Guests scan a QR code and their photos and messages appear live on your big screen, after you approve them. Pay online and set it up yourself.',
-      link: { to: '/services/live-event-wall', label: 'Try it and book' }
+      link: { to: '/services/live-social-wall', label: 'Try it and book' }
     }
   ];
 

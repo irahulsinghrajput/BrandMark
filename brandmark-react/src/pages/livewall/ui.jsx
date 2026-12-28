@@ -16,15 +16,15 @@ export const Field = ({ label, hint, as: Tag = 'input', id, ...props }) => (
 );
 export const Problem = ({ children }) => <p role="alert" className="font-semibold text-red-700 empty:hidden">{children}</p>;
 // These pages belong to one customer or one event, so they stay out of search results.
-export const PageTitle = ({ children }) => <Helmet><title>{`${children} | BrandMark Live Event Wall`}</title><meta name="robots" content="noindex, nofollow" /></Helmet>;
+export const PageTitle = ({ children }) => <Helmet><title>{`${children} | BrandMark Live Social Wall`}</title><meta name="robots" content="noindex, nofollow" /></Helmet>;
 
 export const PortalShell = ({ account, onLogout, children }) => (
   <div className="min-h-screen flex flex-col">
     <header className="bg-brand-navy text-white">
       <div className="max-w-6xl mx-auto px-5 min-h-18 py-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <Link to="/services/live-event-wall" className="flex items-center gap-3">
+        <Link to="/services/live-social-wall" className="flex items-center gap-3">
           <span className="bg-white rounded-lg p-1.5"><img src="/brandmark-logo-transparent.png" alt="BrandMark" className="h-8 w-auto" /></span>
-          <span className="text-lg font-extrabold">Live Event Wall</span>
+          <span className="text-lg font-extrabold">Live Social Wall</span>
         </Link>
         <nav className="flex items-center gap-5 font-semibold">
           <a href={HELP_URL} target="_blank" rel="noopener noreferrer" className="hover:underline underline-offset-4">Get help</a>

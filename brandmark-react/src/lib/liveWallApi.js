@@ -38,4 +38,4 @@ export const newId = () => (crypto.randomUUID ? crypto.randomUUID()
 export const svgSrc = (svg) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 export const niceDate = (d) => new Date(`${d}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 export const rupees = (n) => `₹${Number(n).toLocaleString('en-IN')}`;
-export const HELP_URL = 'https://wa.me/917091863003?text=' + encodeURIComponent('Hi BrandMark, I need help with my Live Event Wall.');
+export const HELP_URL = 'https://wa.me/917091863003?text=' + encodeURIComponent('Hi BrandMark, I need help with my Live Social Wall.');

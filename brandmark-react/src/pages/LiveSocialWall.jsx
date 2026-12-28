@@ -7,9 +7,9 @@ import { WallColumns } from '../components/livewall/WallColumns';
 import { lw } from '../lib/liveWallApi';
 import { looks, NAVY, ORANGE, WHITE } from '../data/liveWallLooks';
 
-const PAGE_URL = 'https://www.brandmarksolutions.site/services/live-event-wall';
+const PAGE_URL = 'https://www.brandmarksolutions.site/services/live-social-wall';
 const PRICE = '₹30,000';
-const WHATSAPP_URL = 'https://wa.me/917091863003?text=' + encodeURIComponent('Hi BrandMark, I would like to talk about a Live Event Wall for my event.\nEvent:\nDate:\nCity:\nGuests (approx):');
+const WHATSAPP_URL = 'https://wa.me/917091863003?text=' + encodeURIComponent('Hi BrandMark, I would like to talk about a Live Social Wall for my event.\nEvent:\nDate:\nCity:\nGuests (approx):');
 
 const pic = (id, w, h, name) => ({ id, photo: `/images/live-wall/${id}.webp`, w, h, name });
 const heroLook = { ...looks.navy, notes: [[WHITE, NAVY], [ORANGE, NAVY]] }; // no navy cards here: they would vanish on the navy background
@@ -29,7 +29,7 @@ const included = [
 ];
 const events = ['Weddings and receptions', 'School and college functions', 'Product and store launches', 'Expos and exhibitions', 'Conferences', 'Festivals', 'Birthdays and anniversaries'];
 const faqs = [
-  { q: 'What is a live event wall?', a: 'It is a big screen at your event that shows photos and messages sent by your guests. They scan a QR code, share from their phone, and approved posts appear on the screen.' },
+  { q: 'What is a live social wall?', a: 'It is a big screen at your event that shows photos and messages sent by your guests. They scan a QR code, share from their phone, and approved posts appear on the screen.' },
   { q: 'How much does it cost?', a: `${PRICE} for one event. You pay online through Razorpay and your portal opens straight away.` },
   { q: 'How long can I use it?', a: 'From the day you create your event until 2 days after the event date. Guests’ posts are erased 30 days after the event, so download them before then.' },
   { q: 'Do guests need an app or an Instagram account?', a: 'No. The QR code opens a web page on any modern phone.' },
@@ -39,19 +39,19 @@ const faqs = [
 ];
 const buy = 'inline-flex items-center justify-center min-h-14 px-8 py-4 rounded-xl bg-brand-orange text-brand-navy-dark text-lg font-extrabold hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors';
 
-export const LiveEventWall = () => {
+export const LiveSocialWall = () => {
   const [gst, setGst] = useState('+ 18% GST'); // the server has the last word
   useEffect(() => { lw('/status').then((s) => { setGst(s.gst ? `+ ${s.gstRate}% GST` : ''); }).catch(() => {}); }, []);
   return (
   <PageTransition>
     <SEO
-      title="Live Event Photo Wall in Patna, Bihar | BrandMark"
+      title="Live Social Wall for Events in Patna, Bihar | BrandMark"
       description="Show your guests' photos and messages live on the big screen. They scan a QR code, you approve, it appears. ₹30,000 + GST per event, set up online."
       canonicalUrl={PAGE_URL}
       ogImage="https://www.brandmarksolutions.site/images/live-wall/share.jpg"
       schema={[
         {
-          '@context': 'https://schema.org', '@type': 'Service', name: 'Live Event Wall', serviceType: 'Live event photo and message wall',
+          '@context': 'https://schema.org', '@type': 'Service', name: 'Live Social Wall', serviceType: 'Live event photo and message wall',
           description: 'Guests share photos and messages by QR code, and approved posts appear live on the event screen.', url: PAGE_URL,
           provider: {
             '@type': 'LocalBusiness', name: 'BrandMark Media Solutions Private Limited', url: 'https://www.brandmarksolutions.site', telephone: '+91-7091863003',
@@ -65,7 +65,7 @@ export const LiveEventWall = () => {
           '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
             { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.brandmarksolutions.site/' },
             { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://www.brandmarksolutions.site/services' },
-            { '@type': 'ListItem', position: 3, name: 'Live Event Wall', item: PAGE_URL }
+            { '@type': 'ListItem', position: 3, name: 'Live Social Wall', item: PAGE_URL }
           ]
         }
       ]}

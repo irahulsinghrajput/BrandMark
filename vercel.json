@@ -56,6 +56,11 @@
   ],
   "redirects": [
     {
+      "source": "/services/live-event-wall",
+      "destination": "/services/live-social-wall",
+      "permanent": true
+    },
+    {
       "source": "/brandmarkAboutUs",
       "destination": "/about",
       "permanent": true

@@ -102,7 +102,7 @@ const Manage = ({ id }) => {
       const data = await new Promise((ok, no) => { pack(files, (x, d) => (x ? no(x) : ok(d))); });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([data], { type: 'application/zip' }));
-      a.download = 'live-event-wall-photos.zip';
+      a.download = 'live-social-wall-photos.zip';
       a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 60000);
     } catch (x) { toast.error(x.message); }
@@ -177,7 +177,7 @@ export const LiveWallPortal = () => {
   if (reset || me === null) page = (
     <div className={`${panel} max-w-md mx-auto`}>
       <AccountForm resetToken={reset} onDone={signedIn} />
-      {!reset && <p className="mt-6 border-t border-gray-300 pt-5">New here? <Link to="/live-wall/buy" className="font-semibold text-brand-navy underline underline-offset-4">Get a Live Event Wall</Link></p>}
+      {!reset && <p className="mt-6 border-t border-gray-300 pt-5">New here? <Link to="/live-wall/buy" className="font-semibold text-brand-navy underline underline-offset-4">Get a Live Social Wall</Link></p>}
     </div>
   );
   else if (!me) page = error ? <><Problem>{error}</Problem><button type="button" className={`${secondary} mt-4`} onClick={load}>Try again</button></> : <p>Opening your portal…</p>;
@@ -209,7 +209,7 @@ export const LiveWallPortal = () => {
       {!me.unused && !waiting && (
         <div className={me.events.length ? 'mt-8' : `${panel} max-w-2xl`}>
           {!me.events.length && <p className="text-lg mb-5">You do not have a wall yet. Pay {rupees(me.price)}{!!me.gst && ' + GST'} for one event and it opens here straight away.</p>}
-          <Link to="/live-wall/buy" className={me.events.length ? secondary : primary}>{me.events.length ? `Buy another event, ${rupees(me.price)}${me.gst ? ' + GST' : ''}` : 'Get a Live Event Wall'}</Link>
+          <Link to="/live-wall/buy" className={me.events.length ? secondary : primary}>{me.events.length ? `Buy another event, ${rupees(me.price)}${me.gst ? ' + GST' : ''}` : 'Get a Live Social Wall'}</Link>
         </div>
       )}
     </>

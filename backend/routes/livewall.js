@@ -1,4 +1,4 @@
-// Live Event Wall on the website: buy with Razorpay, then run the wall from the customer portal.
+// Live Social Wall on the website: buy with Razorpay, then run the wall from the customer portal.
 // Rule that everything here depends on: an event is only ever created from a paid order, and guests,
 // the big screen and the approval page all look up an event first. No payment, no wall.
 const express = require('express');
@@ -241,7 +241,7 @@ router.post('/orders', customer, wrap(async (req, res) => {
     await hit(`order:${account._id}`);
     let made;
     try {
-        made = await razorpay().orders.create({ amount: q.total, currency: 'INR', receipt: `lw_${Date.now()}_${random(5)}`, notes: { product: 'Live Event Wall, one event', name: account.name, email: account.email, phone: account.phone, ...(tax && { gst: `${tax.rate}%: Rs ${tax.gst / 100}`, state: gst.STATES[tax.state], buyer_gstin: tax.gstin || 'none' }) } });
+        made = await razorpay().orders.create({ amount: q.total, currency: 'INR', receipt: `lw_${Date.now()}_${random(5)}`, notes: { product: 'Live Social Wall, one event', name: account.name, email: account.email, phone: account.phone, ...(tax && { gst: `${tax.rate}%: Rs ${tax.gst / 100}`, state: gst.STATES[tax.state], buyer_gstin: tax.gstin || 'none' }) } });
     } catch (e) {
         if (e.status === 503) throw e;
         console.error('live wall order:', e.error?.description || e.message);
@@ -286,7 +286,7 @@ router.post('/events', customer, wrap(async (req, res) => {
     const f = eventFields(req.body || {}), _id = new mongoose.Types.ObjectId();
     // Uses up one paid order in a single step, so two quick clicks cannot make two events from one payment.
     const order = await Order.findOneAndUpdate({ account: req.account._id, status: 'paid', event: null }, { event: _id }, { sort: { paidAt: 1 } });
-    if (!order) throw fail(402, 'Please pay for the Live Event Wall first.');
+    if (!order) throw fail(402, 'Please pay for the Live Social Wall first.');
     try {
         await Event.create({ ...f, _id, account: req.account._id, order: order._id, code: random(8), modToken: crypto.randomBytes(18).toString('base64url') });
     } catch (e) { await Order.updateOne({ _id: order._id }, { event: null }); throw e; }

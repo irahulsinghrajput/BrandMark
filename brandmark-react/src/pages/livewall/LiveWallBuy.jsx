@@ -32,7 +32,7 @@ export const LiveWallBuy = () => {
       if (!await loadRazorpayScript()) throw new Error('The payment window could not open. Check your internet and try again.');
       const box = new window.Razorpay({
         key: order.keyId, amount: order.amount, currency: order.currency, order_id: order.orderId,
-        name: 'BrandMark Media Solutions', description: 'Live Event Wall, one event',
+        name: 'BrandMark Media Solutions', description: 'Live Social Wall, one event',
         prefill: { name: order.name, email: order.email, contact: order.phone }, theme: { color: '#0B2C4D' },
         modal: { ondismiss: () => setBusy(false) },
         handler: async (paid) => {
@@ -57,10 +57,10 @@ export const LiveWallBuy = () => {
     <div className="pt-28 pb-20 px-5">
       <PageTitle>Buy</PageTitle>
       <div className="max-w-5xl mx-auto">
-        <Link to="/services/live-event-wall" className="font-medium text-brand-navy hover:text-brand-orange-dark">&larr; About the Live Event Wall</Link>
+        <Link to="/services/live-social-wall" className="font-medium text-brand-navy hover:text-brand-orange-dark">&larr; About the Live Social Wall</Link>
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 rounded-3xl overflow-hidden bg-white shadow-xl">
           <section className="bg-brand-navy text-white p-7 md:p-10">
-            <h1 className="text-3xl md:text-4xl font-extrabold leading-tight">Live Event Wall</h1>
+            <h1 className="text-3xl md:text-4xl font-extrabold leading-tight">Live Social Wall</h1>
             <p className="mt-4 text-5xl font-extrabold">{price}</p>
             <p className="mt-1 text-lg">{status?.gst ? `+ ${status.gstRate}% GST, for one event` : 'for one event'}</p>
             <ul className="mt-8 grid gap-3">
@@ -98,7 +98,7 @@ export const LiveWallBuy = () => {
                 <dl className="grid grid-cols-1 gap-2">
                   <div className="flex justify-between gap-4"><dt>Name</dt><dd className="font-semibold text-right break-words min-w-0">{me.account.name}</dd></div>
                   <div className="flex justify-between gap-4"><dt>Email</dt><dd className="font-semibold text-right break-words min-w-0">{me.account.email}</dd></div>
-                  {taxLines.length > 0 && <div className={`${line} border-t border-gray-300 pt-3 mt-1`}><dt>Live Event Wall</dt><dd className="font-semibold">{price}</dd></div>}
+                  {taxLines.length > 0 && <div className={`${line} border-t border-gray-300 pt-3 mt-1`}><dt>Live Social Wall</dt><dd className="font-semibold">{price}</dd></div>}
                   {taxLines.map(([name, amount]) => <div key={name} className={line}><dt>{name}</dt><dd className="font-semibold">{rupees(amount)}</dd></div>)}
                   <div className={`${line} border-t border-gray-300 pt-3 mt-1 text-xl text-brand-navy`}><dt className="font-bold">Total</dt><dd className="font-extrabold">{total}</dd></div>
                 </dl>

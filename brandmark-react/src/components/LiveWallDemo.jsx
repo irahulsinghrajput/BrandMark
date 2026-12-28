@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { looks, NAVY, WHITE } from '../data/liveWallLooks';
 
-// A small working model of the Live Event Wall. Everything stays in the visitor's browser: nothing is uploaded.
+// A small working model of the Live Social Wall. Everything stays in the visitor's browser: nothing is uploaded.
 const BIG_MS = 5000;
 const themes = [
   { id: 'wedding', title: 'Your Wedding', tag: '#YourWedding', ...looks.orange, label: 'Wedding', words: ['Congratulations to the lovely couple!', 'Shaadi mubarak!'] },

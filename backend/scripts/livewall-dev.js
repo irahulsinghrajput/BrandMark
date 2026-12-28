@@ -1,5 +1,5 @@
 /**
- * Try the paid Live Event Wall on this computer: http://localhost:4180/services/live-event-wall
+ * Try the paid Live Social Wall on this computer: http://localhost:4180/services/live-social-wall
  *   node backend/scripts/livewall-dev.js      (build the site first: npm run build in brandmark-react)
  * Also tries the course checkout: http://localhost:4180/enroll/digital-marketing
  * Uses a throwaway in-memory database and a pretend Razorpay, so no real money or data is touched.
@@ -36,6 +36,6 @@ const { MongoMemoryServer } = require('mongodb-memory-server');
     app.use((req, res, next) => (req.path.startsWith('/api/') ? api(req, res, next) : next()));
     app.use(express.static(dist, { extensions: ['html'] }));
     app.use((req, res) => res.sendFile(path.join(dist, 'app-shell', 'index.html')));
-    app.listen(4180, () => console.log('Live Event Wall test site: http://localhost:4180/services/live-event-wall'));
+    app.listen(4180, () => console.log('Live Social Wall test site: http://localhost:4180/services/live-social-wall'));
     for (const s of ['SIGINT', 'SIGTERM']) process.on(s, async () => { await mongo.stop(); process.exit(0); });
 })();

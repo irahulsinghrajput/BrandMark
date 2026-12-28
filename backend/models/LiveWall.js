@@ -1,4 +1,4 @@
-// Live Event Wall sold on the website: one paid order opens one event.
+// Live Social Wall sold on the website: one paid order opens one event.
 const mongoose = require('mongoose');
 const { Schema } = mongoose;
 

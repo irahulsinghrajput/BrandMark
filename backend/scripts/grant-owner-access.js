@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Provision ONE private owner login across ALL BrandMark courses (/student-login)
- * and the Live Event Wall portal (/live-wall/portal).
+ * and the Live Social Wall portal (/live-wall/portal).
  *
  * Usage (interactive hidden password prompt so secrets stay off terminal history):
  *   node backend/scripts/grant-owner-access.js <email> [name] [phone] [liveWallCredits]

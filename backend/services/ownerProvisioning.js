@@ -15,7 +15,7 @@ const EXPOSED_PASSWORDS = ['brandmark@2026', 'brandmark2026', '123456'];
 
 /**
  * Provision or update a single private owner credential across ALL Academy courses
- * and the Live Event Wall customer portal (using complimentary Order credits so
+ * and the Live Social Wall customer portal (using complimentary Order credits so
  * public payment invariants remain intact).
  */
 async function grantOwnerAccess({

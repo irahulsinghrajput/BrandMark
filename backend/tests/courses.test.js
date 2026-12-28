@@ -62,7 +62,7 @@ test('failed, short, refunded and foreign payments do not count', async () => {
         const { orderId } = (await order()).body.data; pay(orderId, over);
         expect((await register(orderId)).status).toBe(402);
     }
-    bank.orders.order_wallwall1 = { id: 'order_wallwall1', amount: 3000000, currency: 'INR', notes: { product: 'Live Event Wall', email: 'w@example.com' } }; pay('order_wallwall1');
+    bank.orders.order_wallwall1 = { id: 'order_wallwall1', amount: 3000000, currency: 'INR', notes: { product: 'Live Social Wall', email: 'w@example.com' } }; pay('order_wallwall1');
     expect((await register('order_wallwall1')).status).toBe(402);
     bank.orders.order_cheap001 = { id: 'order_cheap001', amount: 100, currency: 'INR', notes: { courseId: 'digital-marketing', email: 'c@example.com', tier: 'self-paced' } }; pay('order_cheap001');
     expect((await register('order_cheap001')).status).toBe(402);

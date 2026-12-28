@@ -104,7 +104,7 @@ export const Footer = () => {
                 <Link to="/services/brand-identity" className="text-[#94A3B8] hover:text-white hover:translate-x-1 transition-all duration-300 inline-block text-sm">Brand Identity</Link>
               </li>
               <li>
-                <Link to="/services/live-event-wall" className="text-[#94A3B8] hover:text-white hover:translate-x-1 transition-all duration-300 inline-block text-sm">Live Event Wall</Link>
+                <Link to="/services/live-social-wall" className="text-[#94A3B8] hover:text-white hover:translate-x-1 transition-all duration-300 inline-block text-sm">Live Social Wall</Link>
               </li>
             </ul>
           </div>

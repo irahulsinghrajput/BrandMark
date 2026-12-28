@@ -1,4 +1,4 @@
-// GST on the Live Event Wall, collected under BrandMark's own number. The number is public information, not a secret.
+// GST on the Live Social Wall, collected under BrandMark's own number. The number is public information, not a secret.
 // The COMPANY_GSTIN setting replaces it; setting it to nothing switches GST off.
 const BRANDMARK = '10AAPCB3379M1ZC';
 const RATE = 18; // percent

@@ -23,7 +23,7 @@ const Home = lazy(() => import('./pages/Home').then(module => ({ default: module
 const AboutUs = lazy(() => import('./pages/AboutUs').then(module => ({ default: module.AboutUs })));
 const ServicesHub = lazy(() => import('./pages/ServicesHub').then(module => ({ default: module.ServicesHub })));
 const PerformanceMarketing = lazy(() => import('./pages/PerformanceMarketing').then(module => ({ default: module.PerformanceMarketing })));
-const LiveEventWall = lazy(() => import('./pages/LiveEventWall').then(module => ({ default: module.LiveEventWall })));
+const LiveSocialWall = lazy(() => import('./pages/LiveSocialWall').then(module => ({ default: module.LiveSocialWall })));
 const LiveWallBuy = lazy(() => import('./pages/livewall/LiveWallBuy').then(module => ({ default: module.LiveWallBuy })));
 const LiveWallPortal = lazy(() => import('./pages/livewall/LiveWallPortal').then(module => ({ default: module.LiveWallPortal })));
 const LiveWallGuest = lazy(() => import('./pages/livewall/LiveWallGuest').then(module => ({ default: module.LiveWallGuest })));
@@ -120,7 +120,7 @@ function App() {
   }, [location.pathname, location.search, lenis]);
 
   // Hide Navbar/Footer on dashboard route for immersive experience
-  // The Live Event Wall's portal, guest page and big screen also stand alone; only its buying page has the site menu.
+  // The Live Social Wall's portal, guest page and big screen also stand alone; only its buying page has the site menu.
   const isDashboard = location.pathname.startsWith('/dashboard') || /^\/live-wall\/(?!buy)/.test(location.pathname);
 
   return (
@@ -152,7 +152,8 @@ function App() {
                 <Route path="/about" element={<AboutUs />} />
                 <Route path="/services" element={<ServicesHub />} />
                 <Route path="/services/performance-marketing" element={<PerformanceMarketing />} />
-                <Route path="/services/live-event-wall" element={<LiveEventWall />} />
+                <Route path="/services/live-social-wall" element={<LiveSocialWall />} />
+                <Route path="/services/live-event-wall" element={<Navigate to="/services/live-social-wall" replace />} />
                 <Route path="/live-wall/buy" element={<LiveWallBuy />} />
                 <Route path="/live-wall/portal" element={<LiveWallPortal />} />
                 <Route path="/live-wall/e/:code" element={<LiveWallGuest />} />

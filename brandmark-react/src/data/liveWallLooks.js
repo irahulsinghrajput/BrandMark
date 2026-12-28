@@ -1,4 +1,4 @@
-// The three looks of the Live Event Wall, in BrandMark colours only.
+// The three looks of the Live Social Wall, in BrandMark colours only.
 // ink = text on the frame; notes = [background, text] of the two kinds of message card.
 export const NAVY = '#0B2C4D';
 export const ORANGE = '#F26A21';

@@ -12,7 +12,7 @@ export const Navbar = () => {
   const isCoursesPage = location.pathname === '/courses';
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   // This page starts with a navy picture area, where the usual see-through menu could not be read.
-  const needsWhiteBar = location.pathname.startsWith('/services/live-event-wall') && !isMobileMenuOpen;
+  const needsWhiteBar = location.pathname.startsWith('/services/live-social-wall') && !isMobileMenuOpen;
 
   useEffect(() => {
     let lastScrollY = window.scrollY;

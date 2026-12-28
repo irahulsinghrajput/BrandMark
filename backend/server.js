@@ -43,7 +43,7 @@ const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: 100 // limit each IP to 100 requests per windowMs
 });
-// The Live Event Wall has its own limits: a big screen asks for news every few seconds and all guests share one address.
+// The Live Social Wall has its own limits: a big screen asks for news every few seconds and all guests share one address.
 app.use('/api/', (req, res, next) => (req.originalUrl.startsWith('/api/live-wall/') ? next() : limiter(req, res, next)));
 
 // STRONGER rate limiting for forms
@@ -112,7 +112,7 @@ app.use(cors({
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-// Live Event Wall (paid by Razorpay). Mounted before the sanitizers below, which would alter passwords and guests' messages;
+// Live Social Wall (paid by Razorpay). Mounted before the sanitizers below, which would alter passwords and guests' messages;
 // the router checks every field's type itself and never puts request objects into a query.
 app.use('/api/live-wall', require('./routes/livewall'));
 
