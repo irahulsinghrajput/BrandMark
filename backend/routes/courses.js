@@ -3,6 +3,7 @@ const router = express.Router();
 const Course = require('../models/Course');
 const Enrollment = require('../models/Enrollment');
 const { verifyToken, isAdmin } = require('../middleware/auth');
+const { createOrder, paidOrder } = require('../services/coursePayments');
 
 // ==================== PUBLIC ROUTES ====================
 
@@ -322,159 +323,33 @@ router.post('/:courseId/review', verifyToken, async (req, res) => {
 
 // ==================== PAYMENT ROUTES ====================
 
+const problem = (res, error) => {
+    if (!error.status) console.error('Course payment error:', error.message || error);
+    res.status(error.status || 500).json({ success: false, message: error.status ? error.message : 'Something went wrong with the payment. Please try again.' });
+};
+
 // @route   POST /api/courses/:courseId/order
-// @desc    Create Razorpay order for course enrollment
+// @desc    Create Razorpay order. The price comes from the plan on the server, never from the browser.
 // @access  Public
 router.post('/:courseId/order', async (req, res) => {
     try {
-        const { courseId } = req.params;
-        const { email } = req.body;
-        
-        if (!email) {
-            return res.status(400).json({
-                success: false,
-                message: 'Email is required'
-            });
-        }
-
-        // Course pricing map (in paise)
-        const coursePrices = {
-            'digital-marketing': {
-                title: 'Digital Marketing Mastery with Gen AI',
-                price: 9900, // ₹99
-                moduleNumber: 1
-            },
-            'full-stack-dev': {
-                title: 'Full Stack Web Development — MERN + GenAI',
-                price: 59900, // ₹599
-                moduleNumber: 1
-            }
-        };
-
-        // Support variations in frontend slugs (e.g. digital-marketing-001)
-        const normalizedId = courseId.replace(/-\d+$/, '');
-        const courseInfo = coursePrices[courseId] || coursePrices[normalizedId];
-        if (!courseInfo) {
-            return res.status(400).json({
-                success: false,
-                message: 'Invalid course ID'
-            });
-        }
-
-        // Support Multi-Tier Pricing
-        const { tier, customAmount } = req.body;
-        let finalAmount = courseInfo.price;
-        if (tier === 'pro') {
-            finalAmount = 99900; // ₹999
-        } else if (tier === 'mentorship') {
-            finalAmount = 499900; // ₹4,999
-        } else if (tier === 'self-paced') {
-            finalAmount = 9900; // ₹99
-        } else if (customAmount && Number(customAmount) > 0) {
-            finalAmount = Math.round(Number(customAmount) * 100);
-        }
-
-        // Initialize Razorpay
-        if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
-            return res.status(500).json({
-                success: false,
-                message: 'Payment system not configured'
-            });
-        }
-
-        const Razorpay = require('razorpay');
-        const razorpay = new Razorpay({
-            key_id: process.env.RAZORPAY_KEY_ID,
-            key_secret: process.env.RAZORPAY_KEY_SECRET
-        });
-
-        // Create order with Razorpay
-        const order = await razorpay.orders.create({
-            amount: finalAmount,
-            currency: 'INR',
-            receipt: `${courseId}_${Date.now()}`,
-            notes: {
-                courseId: courseId,
-                email: email,
-                courseTitle: courseInfo.title,
-                tier: tier || 'self-paced'
-            }
-        });
-
-        // Return order details for frontend
-        res.status(201).json({
-            success: true,
-            message: 'Order created successfully',
-            data: {
-                orderId: order.id,
-                amount: finalAmount,
-                currency: 'INR',
-                courseTitle: `${courseInfo.title} (${(tier || 'self-paced').toUpperCase()})`,
-                email,
-                keyId: process.env.RAZORPAY_KEY_ID,
-                tier: tier || 'self-paced'
-            }
-        });
-
+        const { email, tier, name, phone } = req.body;
+        const data = await createOrder({ courseId: req.params.courseId, tier, email, name, phone });
+        res.status(201).json({ success: true, message: 'Order created successfully', data });
     } catch (error) {
-        console.error('Razorpay order error:', error);
-        res.status(500).json({
-            success: false,
-            message: 'Error creating payment order',
-            error: error.message
-        });
+        problem(res, error);
     }
 });
 
 // @route   POST /api/courses/payment/verify
-// @desc    Verify Razorpay payment and create enrollment
+// @desc    Ask Razorpay whether a course order is fully paid (also used after a closed browser)
 // @access  Public
 router.post('/payment/verify', async (req, res) => {
     try {
-        const { razorpay_order_id, razorpay_payment_id, razorpay_signature, courseId, email } = req.body;
-
-        if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature || !courseId || !email) {
-            return res.status(400).json({
-                success: false,
-                message: 'Missing payment verification details'
-            });
-        }
-
-        // Verify signature
-        const crypto = require('crypto');
-        const hmac = crypto.createHmac('sha256', process.env.RAZORPAY_KEY_SECRET);
-        hmac.update(razorpay_order_id + '|' + razorpay_payment_id);
-        const generated_signature = hmac.digest('hex');
-
-        if (generated_signature !== razorpay_signature) {
-            return res.status(400).json({
-                success: false,
-                message: 'Payment verification failed - signature mismatch'
-            });
-        }
-
-        // Payment verified successfully!
-        // TODO: Save enrollment to MongoDB when connection is fixed
-        const enrollmentId = `enroll_${Date.now()}`;
-        
-        res.status(200).json({
-            success: true,
-            message: 'Payment verified successfully!',
-            data: {
-                enrollmentId: enrollmentId,
-                paymentId: razorpay_payment_id,
-                email: email,
-                courseId: courseId
-            }
-        });
-
+        const paid = await paidOrder(req.body.razorpay_order_id);
+        res.status(200).json({ success: true, message: 'Payment verified successfully!', data: { courseId: paid.courseId, tier: paid.tier, paymentId: paid.paymentId } });
     } catch (error) {
-        console.error('Payment verification error:', error);
-        res.status(500).json({
-            success: false,
-            message: 'Error verifying payment',
-            error: error.message
-        });
+        problem(res, error);
     }
 });
 

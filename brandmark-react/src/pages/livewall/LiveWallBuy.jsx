@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { lw, rupees, HELP_URL } from '../../lib/liveWallApi';
-import { loadRazorpayScript } from '../../components/CheckoutButton';
+import { loadRazorpayScript } from '../../lib/razorpay';
 import { AccountForm } from './AccountForm';
 import { PageTitle, Problem, primary } from './ui';
 

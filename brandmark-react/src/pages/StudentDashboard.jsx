@@ -10,13 +10,15 @@ import { AIMockInterview } from '../components/AIMockInterview';
 import { CommunityBanner } from '../components/CommunityBanner';
 import { GamificationWidget } from '../components/GamificationWidget';
 import { CertificateModal } from '../components/CertificateModal';
-import { digitalMarketingModules, fullStackModules } from '../data/courseData';
 import { CourseModule } from '../components/CourseModule';
 import { MockTest } from '../components/MockTest';
 
 export const StudentDashboard = () => {
   const navigate = useNavigate();
   const [courseData, setCourseData] = useState(null);
+  const [modules, setModules] = useState(null); // sent by the server to enrolled students only
+  const [loadError, setLoadError] = useState('');
+  const [attempt, setAttempt] = useState(0);
   const [activeModule, setActiveModule] = useState(0);
   const [activeTab, setActiveTab] = useState('lesson'); // 'lesson' | 'lab' | 'assignment' | 'resources' | 'interview' | 'test'
   const [isCertificateOpen, setIsCertificateOpen] = useState(false);
@@ -25,10 +27,9 @@ export const StudentDashboard = () => {
   const userName = localStorage.getItem('userName') || 'Student';
 
   useEffect(() => {
-    const isEnrolled = localStorage.getItem('isEnrolled');
     const courseId = localStorage.getItem('enrolledCourse');
 
-    if (!isEnrolled || !courseId) {
+    if (!localStorage.getItem('studentToken') || !courseId) {
       navigate('/student-login');
     } else {
       setCourseData(courseId);
@@ -40,6 +41,31 @@ export const StudentDashboard = () => {
       if (saved) setCompletedModuleIds(JSON.parse(saved));
     } catch (e) {}
   }, [navigate]);
+
+  useEffect(() => {
+    if (!courseData) return undefined;
+    let left = false;
+    (async () => {
+      try {
+        const res = await fetch(`${import.meta.env.VITE_API_URL || ''}/api/students/course/${encodeURIComponent(courseData)}`, {
+          headers: { Authorization: `Bearer ${localStorage.getItem('studentToken')}` }
+        });
+        const body = await res.json().catch(() => ({}));
+        if (left) return;
+        if (res.status === 401 || res.status === 403) {
+          ['studentToken', 'isEnrolled', 'paymentStatus', 'enrolledCourse'].forEach((k) => localStorage.removeItem(k));
+          navigate('/student-login', { replace: true });
+        } else if (!body.success) {
+          setLoadError(res.status === 429 ? 'Too many tries. Please wait a few minutes.' : 'Your course could not be opened. Please try again.');
+        } else {
+          setModules(body.data.modules);
+        }
+      } catch {
+        if (!left) setLoadError('Your course could not be opened. Please check your internet connection.');
+      }
+    })();
+    return () => { left = true; };
+  }, [courseData, attempt, navigate]);
 
   const handleLogout = () => {
     localStorage.removeItem('studentToken');
@@ -56,8 +82,6 @@ export const StudentDashboard = () => {
     ? 'Full Stack Web Development — MERN + GenAI' 
     : 'Digital Marketing Mastery with Gen AI';
 
-  const modules = isFullStack ? fullStackModules : digitalMarketingModules;
-  const currentModule = modules[activeModule] || modules[0];
 
   const handleMarkModuleComplete = (moduleId) => {
     if (!completedModuleIds.includes(moduleId)) {
@@ -67,9 +91,22 @@ export const StudentDashboard = () => {
     }
   };
 
-  const completionPercentage = Math.round((completedModuleIds.length / modules.length) * 100);
-
   if (!courseData) return null;
+  if (!modules) {
+    return (
+      <div className="min-h-screen pt-40 px-6 text-center bg-brand-bg-light text-brand-navy" role="status">
+        <p className="text-lg font-bold">{loadError || 'Opening your course...'}</p>
+        {loadError && (
+          <button onClick={() => { setLoadError(''); setAttempt((n) => n + 1); }} className="mt-6 px-8 py-3 bg-brand-navy text-white font-bold rounded-xl">
+            Try again
+          </button>
+        )}
+      </div>
+    );
+  }
+
+  const currentModule = modules[activeModule] || modules[0];
+  const completionPercentage = Math.round((completedModuleIds.length / modules.length) * 100);
 
   return (
     <PageTransition>

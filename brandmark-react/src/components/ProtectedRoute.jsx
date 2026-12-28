@@ -2,12 +2,11 @@ import React from 'react';
 import { Navigate } from 'react-router-dom';
 
 export const ProtectedRoute = ({ children }) => {
-  const isEnrolled = localStorage.getItem('isEnrolled');
-  const paymentStatus = localStorage.getItem('paymentStatus');
+  const token = localStorage.getItem('studentToken');
   const enrolledCourse = localStorage.getItem('enrolledCourse');
 
-  // Strict check: User must be either explicitly enrolled (via login/checkout) AND have a valid course selected
-  if ((isEnrolled === 'true' || paymentStatus === 'success') && enrolledCourse) {
+  // Only saves a signed-out visitor a wasted step. The server decides who gets the lessons.
+  if (token && enrolledCourse) {
     return children;
   }
 

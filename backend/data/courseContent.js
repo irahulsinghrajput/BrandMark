@@ -1,7 +1,8 @@
 // BrandMark Academy — Advanced GenAI Course Curriculum
 // Comprehensive 15-Module Masterclasses for Digital Marketing & Full Stack MERN + GenAI
 
-export const digitalMarketingModules = [
+// Paid lessons: sent only to enrolled students by routes/students.js. Do not import this in the website.
+const digitalMarketingModules = [
   {
     id: 1,
     title: "Module 1: AI Marketing Architecture & Omnichannel Funnels",
@@ -899,7 +900,7 @@ Upon successful review and completion of your mock certification test, your offi
   }
 ];
 
-export const fullStackModules = [
+const fullStackModules = [
   {
     id: 1,
     title: "Module 1: JavaScript Mastery, V8 Internals & Async Mechanics",
@@ -2079,3 +2080,5 @@ Completing this capstone demonstrates verified readiness for senior full-stack e
     ]
   }
 ];
+
+module.exports = { 'digital-marketing': digitalMarketingModules, 'full-stack-dev': fullStackModules };

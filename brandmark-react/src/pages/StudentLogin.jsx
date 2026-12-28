@@ -40,14 +40,6 @@ export const StudentLogin = () => {
         throw new Error(data.message || 'Login failed. Please check your credentials.');
       }
 
-      // Check if student has enrollment for this specific course
-      const enrolledCourses = data.data?.enrolledCourses || [];
-      const hasCourse = enrolledCourses.some((c) => c.courseId === courseId);
-
-      if (!hasCourse && enrolledCourses.length > 0) {
-        throw new Error(`You are registered, but you do NOT have an active enrollment for this course. Please select your enrolled course or purchase access.`);
-      }
-
       // Success - Save authentication & course state
       localStorage.setItem('studentToken', data.data.token);
       localStorage.setItem('isEnrolled', 'true');
@@ -147,29 +139,6 @@ export const StudentLogin = () => {
                 placeholder="••••••••"
                 required
               />
-            </div>
-
-            {/* Quick 1-Click Master Access Helper */}
-            <div className="p-3 bg-brand-navy/5 border border-brand-navy/15 rounded-xl">
-              <div className="flex items-center justify-between mb-1">
-                <span className="text-[11px] font-bold text-brand-navy flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-                  Master: master@brandmarksolutions.site
-                </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEmail('master@brandmarksolutions.site');
-                    setPassword('BrandMark@2026');
-                  }}
-                  className="text-xs font-bold text-brand-orange hover:underline bg-white px-2.5 py-1 rounded border border-brand-border-light shadow-2xs"
-                >
-                  ⚡ Auto-Fill
-                </button>
-              </div>
-              <p className="text-[11px] text-brand-text-muted">
-                Password: <code className="text-brand-navy font-bold font-mono">BrandMark@2026</code>
-              </p>
             </div>
 
             <button 

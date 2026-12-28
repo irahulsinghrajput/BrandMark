@@ -5,6 +5,7 @@ import { SEO } from '../components/SEO';
 import { motion, AnimatePresence } from 'framer-motion';
 import { toast } from 'react-hot-toast';
 import { trackEvent } from '../lib/analytics';
+import { loadRazorpayScript } from '../lib/razorpay';
 
 const TIERS = [
   {
@@ -70,20 +71,6 @@ const courseDetails = {
   }
 };
 
-const loadRazorpayScript = () => {
-  return new Promise((resolve) => {
-    if (window.Razorpay) {
-      resolve(true);
-      return;
-    }
-    const script = document.createElement('script');
-    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
-    document.body.appendChild(script);
-  });
-};
-
 export const EnrollmentPage = () => {
   const { courseId } = useParams();
   const navigate = useNavigate();
@@ -113,10 +100,7 @@ export const EnrollmentPage = () => {
     age: ''
   });
 
-  const [paymentInfo, setPaymentInfo] = useState({
-    paymentId: '',
-    orderId: ''
-  });
+  const [orderId, setOrderId] = useState(''); // the order this browser started; Razorpay knows whether it is paid
 
   const [passwordData, setPasswordData] = useState({
     password: '',
@@ -135,20 +119,44 @@ export const EnrollmentPage = () => {
       const saved = localStorage.getItem('pendingEnrollment');
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (parsed.courseId === course.id && parsed.paymentId) {
+        if (parsed.courseId === course.id && parsed.orderId) {
           if (parsed.formData) setFormData(parsed.formData);
           if (parsed.tier) setSelectedTier(parsed.tier);
-          setPaymentInfo({
-            paymentId: parsed.paymentId,
-            orderId: parsed.orderId || ''
-          });
-          setStep(3);
+          setOrderId(parsed.orderId);
+          confirmPayment(parsed.orderId, { quiet: true });
         }
       }
     } catch (e) {
       console.warn('Could not restore pending enrollment:', e);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [course.id]);
+
+  // Asks the server, which asks Razorpay. Also finds a payment made just before the browser was closed.
+  const confirmPayment = async (id, { quiet = false, plan = null } = {}) => {
+    setIsProcessing(true);
+    try {
+      const res = await fetch(`${import.meta.env.VITE_API_URL || ''}/api/courses/payment/verify`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ razorpay_order_id: id })
+      });
+      const body = await res.json();
+      if (quiet && res.status === 402) return; // an old order that was never paid
+      if (!body.success) throw new Error(body.message);
+      setSelectedTier(body.data.tier);
+      setError('');
+      setStep(3);
+      if (plan) {
+        trackEvent('Purchase', { value: plan.price, contentId: `${course.id}:${plan.id}`, contentName: `${course.title} (${plan.name})`, transactionId: body.data.paymentId });
+        toast.success('Payment verified successfully!');
+      }
+    } catch (err) {
+      setError(err.message || 'We could not confirm your payment yet. Please check again in a minute.');
+    } finally {
+      setIsProcessing(false);
+    }
+  };
 
   const handleInputChange = (e) => {
     setFormData({
@@ -210,8 +218,9 @@ export const EnrollmentPage = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ 
           email: formData.email,
-          tier: selectedTier,
-          customAmount: activeTier.price
+          name: formData.name,
+          phone: formData.phone,
+          tier: selectedTier
         })
       });
 
@@ -221,6 +230,12 @@ export const EnrollmentPage = () => {
         throw new Error(orderData.message || 'Failed to initialize order');
       }
 
+      // Remembered before paying, so a closed browser never loses a payment
+      setOrderId(orderData.data.orderId);
+      try {
+        localStorage.setItem('pendingEnrollment', JSON.stringify({ formData, tier: selectedTier, orderId: orderData.data.orderId, courseId: course.id }));
+      } catch { /* private mode: paying still works */ }
+
       const options = {
         key: orderData.data.keyId,
         amount: orderData.data.amount,
@@ -228,55 +243,7 @@ export const EnrollmentPage = () => {
         name: "BrandMark Academy",
         description: `${course.title} (${activeTier.name})`,
         order_id: orderData.data.orderId,
-        handler: async function (response) {
-          try {
-            const verifyRes = await fetch(`${apiUrl}/api/courses/payment/verify`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                razorpay_order_id: response.razorpay_order_id,
-                razorpay_payment_id: response.razorpay_payment_id,
-                razorpay_signature: response.razorpay_signature,
-                courseId: course.id,
-                email: formData.email,
-                tier: selectedTier
-              })
-            });
-
-            const verifyData = await verifyRes.json();
-
-            if (verifyData.success) {
-              const payData = {
-                paymentId: response.razorpay_payment_id,
-                orderId: response.razorpay_order_id
-              };
-              setPaymentInfo(payData);
-              // Save pending enrollment so student never loses paid state if password step fails or page refreshes
-              localStorage.setItem('pendingEnrollment', JSON.stringify({
-                formData,
-                tier: selectedTier,
-                paymentId: response.razorpay_payment_id,
-                orderId: response.razorpay_order_id,
-                courseId: course.id,
-                courseTitle: course.title
-              }));
-              trackEvent('Purchase', {
-                value: activeTier.price,
-                contentId: `${course.id}:${selectedTier}`,
-                contentName: `${course.title} (${activeTier.name})`,
-                transactionId: response.razorpay_payment_id
-              });
-              toast.success('Payment verified successfully!');
-              setStep(3);
-            } else {
-              setError('Payment verification failed. Please contact support.');
-              toast.error('Payment verification failed.');
-            }
-          } catch (err) {
-            console.error('Verification error:', err);
-            setError('Payment succeeded, but signature verification encountered an error.');
-          }
-        },
+        handler: () => confirmPayment(orderData.data.orderId, { plan: activeTier }),
         prefill: {
           name: formData.name,
           email: formData.email,
@@ -331,19 +298,21 @@ export const EnrollmentPage = () => {
           phone: formData.phone,
           age: Number(formData.age),
           password: passwordData.password,
-          courseId: course.id,
-          courseTitle: course.title,
-          tier: selectedTier,
-          paymentId: paymentInfo.paymentId || `pay_demo_${Date.now()}`,
-          orderId: paymentInfo.orderId || `order_demo_${Date.now()}`
+          orderId
         })
       });
 
       const data = await response.json();
 
       if (!data.success) {
-        const errorDetail = data.error ? `${data.message} (${data.error})` : (data.message || 'Registration failed.');
-        throw new Error(errorDetail);
+        throw new Error(data.message || 'Registration failed.');
+      }
+
+      if (!data.data.token) { // this email already has an account with another password
+        localStorage.removeItem('pendingEnrollment');
+        toast.success(data.message, { duration: 10000 });
+        navigate('/student-login');
+        return;
       }
 
       // Store credentials locally
@@ -454,6 +423,11 @@ export const EnrollmentPage = () => {
               {error && (
                 <div className="mb-6 p-4 bg-red-50 border border-red-200 text-red-600 rounded-xl text-xs font-semibold text-center">
                   {error}
+                  {orderId && step < 3 && (
+                    <button type="button" disabled={isProcessing} onClick={() => confirmPayment(orderId)} className="block mx-auto mt-3 px-5 py-2.5 bg-brand-navy text-white rounded-lg font-bold">
+                      I have paid. Check again
+                    </button>
+                  )}
                 </div>
               )}
 

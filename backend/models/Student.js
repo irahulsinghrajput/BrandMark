@@ -30,6 +30,7 @@ const studentSchema = new mongoose.Schema({
     enrolledCourses: [{
         courseId: { type: String, required: true },
         courseTitle: { type: String },
+        tier: { type: String },
         paymentId: { type: String },
         orderId: { type: String },
         enrolledAt: { type: Date, default: Date.now }
