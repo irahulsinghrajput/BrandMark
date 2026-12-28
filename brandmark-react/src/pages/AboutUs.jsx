@@ -144,14 +144,15 @@ export const AboutUs = () => {
                 { name: 'Rajeshree Shekhar', role: 'Chief UI/UX Specialist', image: '/images/team/Rajeshree_new.jpg' },
                 { name: 'Lakshya', role: 'Director of Client Services', image: '/images/team/lakshya.png.png' },
                 { name: 'Amisha Singh', role: 'Graphic Designer Specialist', image: '/images/team/amisha.jpg.png' },
-                { name: 'Rishi Thakur', role: 'Production & Videography Specialist', image: '/images/team/Rishi.png' }
+                { name: 'Rishi Thakur', role: 'Production & Videography Specialist', image: '/images/team/Rishi.png' },
+                { name: 'Divyansh Jawade', role: 'Video Editor', image: '/images/team/divyansh-jawade.jpg' }
               ].map((member, i) => (
                 <div key={i} className="group flex flex-col items-center text-center w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc(25%-1.875rem)] max-w-sm">
                   <div className="w-full aspect-[4/5] mb-6 overflow-hidden rounded-2xl shadow-sm group-hover:shadow-xl transition-shadow duration-500">
                     <img 
                       src={member.image} 
                       alt={member.name} 
-                      className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-100 group-hover:scale-105"
+                      className="w-full h-full object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500 scale-100 group-hover:scale-105"
                       onError={(e) => e.target.src = 'https://via.placeholder.com/400x500/0B0F19/FFFFFF?text=' + member.name.charAt(0)} 
                     />
                   </div>
