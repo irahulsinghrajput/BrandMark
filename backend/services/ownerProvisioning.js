@@ -37,8 +37,8 @@ async function grantOwnerAccess({
     if (EXPOSED_ACCOUNTS.includes(cleanEmail)) {
         throw new Error(`Email "${cleanEmail}" is permanently blocked for security. Use a private email address.`);
     }
-    if (cleanPassword.length < 10) {
-        throw new Error('Owner password must be at least 10 characters long.');
+    if (cleanPassword.length < 8) {
+        throw new Error('Owner password must be at least 8 characters long.');
     }
     if (/[<>]/.test(cleanPassword)) {
         throw new Error('Owner password must not contain < or >.');

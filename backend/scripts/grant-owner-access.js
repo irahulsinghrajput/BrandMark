@@ -32,7 +32,7 @@ const askHidden = (question) => new Promise((resolve) => {
         process.exit(1);
     }
 
-    const password = await askHidden('Enter owner password (10+ chars, hidden while typing): ');
+    const password = await askHidden('Enter owner password (8+ chars, hidden while typing): ');
     const confirm = await askHidden('Confirm owner password: ');
     if (password !== confirm) {
         throw new Error('Passwords do not match. Nothing was changed.');

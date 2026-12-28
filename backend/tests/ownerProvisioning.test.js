@@ -39,7 +39,7 @@ describe('Unified owner access provisioning', () => {
         await expect(grantOwnerAccess({
             email: 'owner.private@example.com',
             password: 'short'
-        })).rejects.toThrow(/10 characters/i);
+        })).rejects.toThrow(/8 characters/i);
 
         await expect(grantOwnerAccess({
             email: 'owner.private@example.com',
