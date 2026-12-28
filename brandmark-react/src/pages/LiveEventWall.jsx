@@ -1,9 +1,10 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PageTransition } from '../components/PageTransition';
 import { SEO } from '../components/SEO';
 import { LiveWallDemo } from '../components/LiveWallDemo';
 import { WallColumns } from '../components/livewall/WallColumns';
+import { lw } from '../lib/liveWallApi';
 import { looks, NAVY, ORANGE, WHITE } from '../data/liveWallLooks';
 
 const PAGE_URL = 'https://www.brandmarksolutions.site/services/live-event-wall';
@@ -38,11 +39,14 @@ const faqs = [
 ];
 const buy = 'inline-flex items-center justify-center min-h-14 px-8 py-4 rounded-xl bg-brand-orange text-brand-navy-dark text-lg font-extrabold hover:bg-white focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white transition-colors';
 
-export const LiveEventWall = () => (
+export const LiveEventWall = () => {
+  const [gst, setGst] = useState('+ 18% GST'); // the server has the last word
+  useEffect(() => { lw('/status').then((s) => { setGst(s.gst ? `+ ${s.gstRate}% GST` : ''); }).catch(() => {}); }, []);
+  return (
   <PageTransition>
     <SEO
       title="Live Event Photo Wall in Patna, Bihar | BrandMark"
-      description="Show your guests' photos and messages live on the big screen. They scan a QR code, you approve, it appears. ₹30,000 per event, set up online."
+      description="Show your guests' photos and messages live on the big screen. They scan a QR code, you approve, it appears. ₹30,000 + GST per event, set up online."
       canonicalUrl={PAGE_URL}
       ogImage="https://www.brandmarksolutions.site/images/live-wall/share.jpg"
       schema={[
@@ -54,7 +58,7 @@ export const LiveEventWall = () => (
             address: { '@type': 'PostalAddress', addressLocality: 'Patna', addressRegion: 'Bihar', addressCountry: 'IN' }
           },
           areaServed: ['Patna', 'Bihar', 'India'],
-          offers: { '@type': 'Offer', price: '30000', priceCurrency: 'INR', description: 'One event', url: 'https://www.brandmarksolutions.site/live-wall/buy' }
+          offers: { '@type': 'Offer', price: '30000', priceCurrency: 'INR', priceSpecification: { '@type': 'PriceSpecification', price: '30000', priceCurrency: 'INR', valueAddedTaxIncluded: false }, description: 'One event', url: 'https://www.brandmarksolutions.site/live-wall/buy' }
         },
         { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
         {
@@ -73,7 +77,7 @@ export const LiveEventWall = () => (
             <Link to="/services" className="inline-flex items-center font-medium mb-8 hover:underline underline-offset-4">&larr; Back to Services</Link>
             <h1 className="text-5xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight leading-[1.02]">Your guests’ photos, live on the big screen</h1>
             <p className="mt-7 text-lg md:text-xl leading-relaxed max-w-xl">Guests scan a QR code and share. You approve. Their photo fills the screen, then joins a moving wall that grows all evening.</p>
-            <p className="mt-8 flex items-baseline gap-3"><span className="text-4xl md:text-5xl font-extrabold">{PRICE}</span><span className="text-lg">for one event</span></p>
+            <p className="mt-8 flex items-baseline gap-3"><span className="text-4xl md:text-5xl font-extrabold">{PRICE}</span><span className="text-lg">{gst && `${gst}, `}for one event</span></p>
             <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
               <Link to="/live-wall/buy" className={buy}>Get your wall</Link>
               <a href="#try" className="text-lg font-bold underline underline-offset-8 decoration-2 decoration-brand-orange min-h-11 inline-flex items-center">Try it first</a>
@@ -108,6 +112,7 @@ export const LiveEventWall = () => (
           <div className="lg:col-span-5 bg-brand-orange text-brand-navy-dark p-8 md:p-12 flex flex-col">
             <h2 className="text-2xl md:text-3xl font-extrabold">One event, one price</h2>
             <p className="mt-6 text-6xl md:text-7xl font-extrabold tracking-tight">{PRICE}</p>
+            {gst && <p className="mt-2 text-xl font-bold">{gst}</p>}
             <p className="mt-4 text-lg font-medium">Your wall works until 2 days after the event.</p>
             <Link to="/live-wall/buy" className="mt-10 lg:mt-auto inline-flex items-center justify-center min-h-14 px-8 rounded-xl bg-brand-navy text-white text-lg font-extrabold hover:bg-brand-navy-dark focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-brand-navy transition-colors">Pay and start</Link>
             <p className="mt-5 font-medium">Already paid? <Link to="/live-wall/portal" className="font-bold underline underline-offset-4">Open your portal</Link></p>
@@ -130,7 +135,7 @@ export const LiveEventWall = () => (
                 <summary className="cursor-pointer list-none flex justify-between items-center gap-4 text-lg font-bold text-brand-navy">
                   {f.q}<span className="text-brand-orange text-2xl transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                 </summary>
-                <p className="mt-4 text-brand-text-body leading-relaxed">{f.a}</p>
+                <p className="mt-4 text-brand-text-body leading-relaxed">{gst ? f.a.replace(`${PRICE} for`, `${PRICE} ${gst} for`) : f.a}</p>
               </details>
             ))}
           </div>
@@ -149,4 +154,5 @@ export const LiveEventWall = () => (
       </div>
     </div>
   </PageTransition>
-);
+  );
+};

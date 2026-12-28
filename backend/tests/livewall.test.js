@@ -7,6 +7,7 @@ const sharp = require('sharp');
 const { MongoMemoryServer } = require('mongodb-memory-server');
 const router = require('../routes/livewall');
 const { Account, Order, Event, Post, Hit } = require('../models/LiveWall');
+const { taxTable } = require('../services/liveWallEmail');
 
 const API = '/api/live-wall';
 const day = (n) => new Date(Date.now() + n * 86400000).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
@@ -79,6 +80,63 @@ describe('no payment, no wall', () => {
         expect(r.body.amount).toBe(3000000);
         expect(bank.orders.at(-1)).toMatchObject({ amount: 3000000, currency: 'INR' });
     });
+    describe('GST', () => {
+        const OURS = '10AAAAA0000A1ZH', BIHAR = '10BBBBB1111B1Z2', MAHARASHTRA = '27CCCCC2222C1Z8'; // made up, with correct check digits
+        beforeEach(() => { process.env.COMPANY_GSTIN = OURS; });
+        afterEach(() => { process.env.COMPANY_GSTIN = ''; });
+        const orderOf = async (id) => (await Order.findOne({ orderId: id }).lean()).tax;
+
+        test('BrandMark’s own number is used when no setting replaces it', async () => {
+            delete process.env.COMPANY_GSTIN;
+            const a = await newCustomer(), { body } = await a.post(`${API}/orders`).send({ state: '10' });
+            expect(body.amount).toBe(3540000);
+            expect((await orderOf(body.orderId)).ourGstin).toBe('10AAPCB3379M1ZC');
+        });
+        test('nothing is added without a valid GST number of our own', async () => {
+            const a = await newCustomer();
+            for (const bad of ['', 'pending', OURS.slice(0, 14) + (OURS[14] === 'A' ? 'B' : 'A')]) {
+                process.env.COMPANY_GSTIN = bad;
+                expect((await request(app).get(`${API}/status`)).body).toMatchObject({ price: 30000, gst: 0, total: 30000 });
+                const { body } = await a.post(`${API}/orders`).send({ state: '10' });
+                expect(body.amount).toBe(3000000);
+                expect(await orderOf(body.orderId)).toBeUndefined();
+            }
+        });
+        test('18% is added; Bihar pays CGST and SGST, other states pay IGST', async () => {
+            const a = await newCustomer();
+            expect((await request(app).get(`${API}/status`)).body).toMatchObject({ price: 30000, gstRate: 18, gst: 5400, total: 35400, ourState: '10' });
+            const cases = [
+                [{ state: '10', gst: 0, amount: 1 }, { cgst: 270000, sgst: 270000, igst: 0, state: '10', gstin: '' }],
+                [{ state: '07' }, { cgst: 0, sgst: 0, igst: 540000, state: '07' }],
+                [{ gstin: MAHARASHTRA.toLowerCase(), business: 'Acme', state: '10' }, { igst: 540000, state: '27', gstin: MAHARASHTRA, business: 'Acme' }],
+                [{ gstin: BIHAR, business: 'Acme' }, { cgst: 270000, igst: 0, state: '10' }]
+            ];
+            for (const [body, tax] of cases) {
+                const r = await a.post(`${API}/orders`).send(body);
+                expect([r.status, r.body.amount, bank.orders.at(-1).amount]).toEqual([201, 3540000, 3540000]);
+                expect(await orderOf(r.body.orderId)).toMatchObject({ base: 3000000, gst: 540000, rate: 18, ourGstin: OURS, ...tax });
+            }
+        });
+        test('a state is needed, and a wrong GST number is refused', async () => {
+            const a = await newCustomer();
+            for (const body of [{}, { state: '99' }, { state: 'constructor' }, { state: { $ne: 1 } }, { gstin: 'ABC', business: 'x' }, { gstin: BIHAR.slice(0, 14) + (BIHAR[14] === 'A' ? 'B' : 'A'), business: 'x' }, { gstin: BIHAR }]) expect((await a.post(`${API}/orders`).send(body)).status).toBe(400);
+        });
+        test('paying only the price without GST opens nothing; the full amount does, and the receipt shows the split', async () => {
+            const a = await newCustomer(), { body } = await a.post(`${API}/orders`).send({ state: '10' });
+            const send = (id) => a.post(`${API}/verify`).send({ razorpay_order_id: body.orderId, razorpay_payment_id: id, razorpay_signature: sign(body.orderId, id) });
+            expect((await send(pay(body.orderId))).body.paid).toBe(false);
+            expect((await send(pay(body.orderId, { amount: 3540000 }))).body.paid).toBe(true);
+            const html = taxTable(await Order.findOne({ orderId: body.orderId }));
+            for (const t of ['₹30,000', 'CGST 9%', 'SGST 9%', '₹2,700', '₹35,400', OURS, 'Bihar']) expect(html).toContain(t);
+        });
+        test('an order started before GST was switched on still counts at its own price', async () => {
+            process.env.COMPANY_GSTIN = '';
+            const a = await newCustomer(), { body } = await a.post(`${API}/orders`).send({}); pay(body.orderId);
+            process.env.COMPANY_GSTIN = OURS;
+            expect((await a.get(`${API}/me`)).body.unused).toBe(1);
+        });
+    });
+
     test('a made-up signature is refused', async () => {
         const a = await newCustomer(), { body } = await a.post(`${API}/orders`).send({}), id = pay(body.orderId);
         for (const s of ['', 'x', 'f'.repeat(64), sign(body.orderId, 'pay_other')]) expect((await a.post(`${API}/verify`).send({ razorpay_order_id: body.orderId, razorpay_payment_id: id, razorpay_signature: s })).status).toBe(400);

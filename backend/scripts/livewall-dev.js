@@ -11,7 +11,7 @@ const { MongoMemoryServer } = require('mongodb-memory-server');
 (async () => {
     const mongo = await MongoMemoryServer.create();
     // Set before server.js reads .env, which never replaces values that already exist.
-    Object.assign(process.env, { MONGODB_URI: mongo.getUri('livewall_dev'), NODE_ENV: 'development', JWT_SECRET: 'dev-only-local-jwt-secret', RAZORPAY_KEY_ID: 'rzp_test_pretend', RAZORPAY_KEY_SECRET: 'pretend-secret', EMAIL_USER: '' });
+    Object.assign(process.env, { MONGODB_URI: mongo.getUri('livewall_dev'), NODE_ENV: 'development', JWT_SECRET: 'dev-only-local-jwt-secret', RAZORPAY_KEY_ID: 'rzp_test_pretend', RAZORPAY_KEY_SECRET: 'pretend-secret', EMAIL_USER: '', COMPANY_GSTIN: process.env.TRY_GST ? '10AAAAA0000A1ZH' : '' }); // TRY_GST=1 shows the page with GST, using a made-up number of ours
     const express = require('express');
     const api = require('../server');
     const payments = {}, orders = {};

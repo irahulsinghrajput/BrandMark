@@ -54,7 +54,7 @@ export const ServicesList = () => {
     {
       id: 'live-event-wall',
       title: 'Live Event Wall',
-      price: '₹30,000 per event',
+      price: '₹30,000 + GST per event',
       tags: ['Weddings', 'School Functions', 'Expos', 'QR Photo Sharing'],
       desc: 'Guests scan a QR code and their photos and messages appear live on your big screen, after you approve them. Pay online and set it up yourself.',
       link: { to: '/services/live-event-wall', label: 'Try it and book' }

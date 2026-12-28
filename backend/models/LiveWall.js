@@ -12,7 +12,8 @@ const Account = mongoose.model('LiveWallAccount', new Schema({
 const Order = mongoose.model('LiveWallOrder', new Schema({
     account: { type: Schema.Types.ObjectId, required: true, index: true },
     orderId: { type: String, required: true, unique: true }, // Razorpay's order id
-    amount: { type: Number, required: true }, // paise
+    amount: { type: Number, required: true }, // paise, GST included
+    tax: { type: new Schema({ base: Number, rate: Number, gst: Number, cgst: Number, sgst: Number, igst: Number, state: String, gstin: String, business: String, ourGstin: String }, { _id: false }), default: undefined }, // for the tax invoice
     status: { type: String, enum: ['created', 'paid'], default: 'created' },
     paymentId: String,
     paidAt: Date,

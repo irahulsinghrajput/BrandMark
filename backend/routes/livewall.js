@@ -9,12 +9,13 @@ const mongoose = require('mongoose');
 const QRCode = require('qrcode');
 const rateLimit = require('express-rate-limit');
 const connectDB = require('../config/db');
+const gst = require('../config/gst');
 const { Account, Order, Event, Post, Hit } = require('../models/LiveWall');
 const { validatePaymentSignature } = require('../utils/razorpayUtils');
 const { hasBlockedWord, hasLink } = require('../utils/liveWallWords');
 const { sendLiveWallReceipt, sendLiveWallReset } = require('../services/liveWallEmail');
 
-const PRICE = 30000 * 100; // paise. The browser never sends an amount.
+const PRICE = 30000 * 100; // paise, before GST. The browser never sends an amount.
 const MAX_POSTS = 500;
 const KEEP_DAYS = 30; // guests' posts are erased this many days after the event
 const LOOKS = ['orange', 'white', 'navy'];
@@ -31,6 +32,7 @@ const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kol
 const addDays = (d, n) => { const x = new Date(`${d}T00:00:00Z`); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
 const validDay = (d) => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && addDays(d, 0) === d;
 const expiry = (day) => new Date(`${addDays(day, KEEP_DAYS + 1)}T00:00:00+05:30`);
+const priceView = () => { const q = gst.quote(PRICE); return { price: PRICE / 100, gstRate: q.rate, gst: q.gst / 100, total: q.total / 100 }; };
 const isOpen = (e) => e.open && today() <= addDays(e.date, 2);
 
 const secret = () => {
@@ -129,7 +131,7 @@ router.get('/status', wrap(async (req, res) => {
     try { await require('sharp')({ create: { width: 2, height: 2, channels: 3, background: '#fff' } }).webp().toBuffer(); } catch (e) { photos = false; }
     const payments = !!(testClient || (process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET));
     const room = await usedMb() < maxMb() - 90; // room for one more full event
-    res.json({ price: PRICE / 100, ready: photos && payments && room, photos, payments, room });
+    res.json({ ...priceView(), ...(gst.ourGstin() && { states: gst.STATES, ourState: gst.ourGstin().slice(0, 2) }), ready: photos && payments && room, photos, payments, room });
 }));
 
 /* ---------- customer account ---------- */
@@ -214,29 +216,39 @@ router.get('/me', customer, wrap(async (req, res) => {
     const counts = await Post.aggregate([{ $match: { event: { $in: events.map((e) => e._id) } } }, { $group: { _id: { e: '$event', s: '$status' }, n: { $sum: 1 } } }]);
     const count = (id, s) => counts.find((c) => String(c._id.e) === String(id) && c._id.s === s)?.n || 0;
     res.json({
-        account: { name: req.account.name, email: req.account.email, phone: req.account.phone }, unused, price: PRICE / 100,
+        account: { name: req.account.name, email: req.account.email, phone: req.account.phone }, unused, ...priceView(),
         events: events.map((e) => ({ ...eventView(e), pending: count(e._id, 'pending'), approved: count(e._id, 'approved') }))
     });
 }));
 
 /* ---------- payment ---------- */
+// What a GST invoice needs. Without our own GST number nothing is asked and nothing is added.
+function taxFor(b, q) {
+    if (!q.on) return undefined;
+    const gstin = text(b.gstin, 15).toUpperCase(), business = text(b.business, 100), state = gstin ? gstin.slice(0, 2) : text(b.state, 2);
+    if (gstin && !gst.validGstin(gstin)) throw fail(400, 'That GST number does not look right. Check it, or leave it empty.');
+    if (gstin && !business) throw fail(400, 'Please add the business name for the GST invoice.');
+    if (!gst.isState(state)) throw fail(400, 'Please choose your state.');
+    return { base: q.base, rate: q.rate, gst: q.gst, ...gst.split(q.gst, state), state, gstin, business: gstin ? business : '', ourGstin: gst.ourGstin() };
+}
 router.post('/orders', customer, wrap(async (req, res) => {
     const { account } = req;
     await settleOpenOrders(account._id);
     if (await Order.exists({ account: account._id, status: 'paid', event: null })) return res.json({ alreadyPaid: true });
+    const q = gst.quote(PRICE), tax = taxFor(req.body || {}, q);
     await limit(`order:${account._id}`, 10, 'Too many tries. Please wait 15 minutes.');
     if (await usedMb() >= maxMb() - 90) throw fail(503, 'We cannot take a new event online right now. Please message us on WhatsApp.');
     await hit(`order:${account._id}`);
     let made;
     try {
-        made = await razorpay().orders.create({ amount: PRICE, currency: 'INR', receipt: `lw_${Date.now()}_${random(5)}`, notes: { product: 'Live Event Wall, one event', name: account.name, email: account.email, phone: account.phone } });
+        made = await razorpay().orders.create({ amount: q.total, currency: 'INR', receipt: `lw_${Date.now()}_${random(5)}`, notes: { product: 'Live Event Wall, one event', name: account.name, email: account.email, phone: account.phone, ...(tax && { gst: `${tax.rate}%: Rs ${tax.gst / 100}`, state: gst.STATES[tax.state], buyer_gstin: tax.gstin || 'none' }) } });
     } catch (e) {
         if (e.status === 503) throw e;
         console.error('live wall order:', e.error?.description || e.message);
         throw fail(502, 'The payment could not be started. Please try again in a minute.');
     }
-    await Order.create({ account: account._id, orderId: made.id, amount: PRICE });
-    res.status(201).json({ orderId: made.id, amount: PRICE, currency: 'INR', keyId: process.env.RAZORPAY_KEY_ID, name: account.name, email: account.email, phone: account.phone });
+    await Order.create({ account: account._id, orderId: made.id, amount: q.total, tax });
+    res.status(201).json({ orderId: made.id, amount: q.total, currency: 'INR', keyId: process.env.RAZORPAY_KEY_ID, name: account.name, email: account.email, phone: account.phone });
 }));
 router.post('/verify', customer, wrap(async (req, res) => {
     const b = req.body || {}, orderId = String(b.razorpay_order_id || ''), paymentId = String(b.razorpay_payment_id || '');

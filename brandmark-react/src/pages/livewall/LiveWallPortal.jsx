@@ -208,8 +208,8 @@ export const LiveWallPortal = () => {
       )}
       {!me.unused && !waiting && (
         <div className={me.events.length ? 'mt-8' : `${panel} max-w-2xl`}>
-          {!me.events.length && <p className="text-lg mb-5">You do not have a wall yet. Pay {rupees(me.price)} for one event and it opens here straight away.</p>}
-          <Link to="/live-wall/buy" className={me.events.length ? secondary : primary}>{me.events.length ? `Buy another event, ${rupees(me.price)}` : 'Get a Live Event Wall'}</Link>
+          {!me.events.length && <p className="text-lg mb-5">You do not have a wall yet. Pay {rupees(me.price)}{!!me.gst && ' + GST'} for one event and it opens here straight away.</p>}
+          <Link to="/live-wall/buy" className={me.events.length ? secondary : primary}>{me.events.length ? `Buy another event, ${rupees(me.price)}${me.gst ? ' + GST' : ''}` : 'Get a Live Event Wall'}</Link>
         </div>
       )}
     </>
