@@ -19,7 +19,7 @@ function getClientSideReply(rawMessage) {
 
   // 1. Contact, Phone, WhatsApp & Office Location
   if (/\b(contact|phone|call|whatsapp|email|location|address|where\s*are\s*you|office|reach|meet|rahul|appointment)\b/i.test(testMsg)) {
-    return "You can reach our team and founder Rahul directly: 📱 WhatsApp/Call: +91 7091863003 | ✉️ Email: info.aimservicesprivatelimited@gmail.com | 📍 Office: Gangotri, Buddha Colony, Patna, Bihar, India (serving global clients across US, UK, Middle East, and India). Feel free to message anytime!";
+    return "You can reach our team and founder Rahul directly: 📱 WhatsApp/Call: +91 7091863003 | ✉️ Email: contact@brandmarksolutions.site | 📍 Office: Gangotri, Buddha Colony, Patna, Bihar, India (serving global clients across US, UK, Middle East, and India). Feel free to message anytime!";
   }
 
   // 2. Careers & Hiring

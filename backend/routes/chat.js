@@ -40,7 +40,7 @@ Company Overview:
 - Core Services: Enterprise Web & SaaS Development (React, Next.js, Node.js, MERN, Python), High-ROAS Performance Marketing (Meta Ads, Google Ads, TikTok Ads), Technical SEO & AI Search Optimization, Brand Identity & PR Strategy, Video Production, and AI Agent Integration.
 - Selected Works: Patna Expo 2026 official web portal (Government of Bihar initiative, Gandhi Maidan), Govinda International School (Social Media & PR), Hotel Republic, global e-commerce brands, high-growth B2B SaaS.
 - Academy: Full Stack Web Development (MERN + GenAI) and Digital Marketing Mastery with Gen AI.
-- Founder & Contact: Rahul Singh Rajput. Direct WhatsApp/Call: +91 7091863003. Email: info.aimservicesprivatelimited@gmail.com.
+- Founder & Contact: Rahul Singh Rajput. Direct WhatsApp/Call: +91 7091863003. Email: contact@brandmarksolutions.site.
 - Office: Gangotri, Buddha Colony, Patna, Bihar, India (serving global clients in US, UK, Middle East, and India).
 
 Guidelines:
@@ -71,7 +71,7 @@ function getIntelligentReply(rawMessage) {
 
   // 1. Contact, Phone, WhatsApp & Office Location
   if (/\b(contact|phone|call|whatsapp|email|location|address|where\s*are\s*you|office|reach|meet|rahul|appointment)\b/i.test(testMsg)) {
-    return "You can reach our team and founder Rahul directly: 📱 WhatsApp/Call: +91 7091863003 | ✉️ Email: info.aimservicesprivatelimited@gmail.com | 📍 Office: Gangotri, Buddha Colony, Patna, Bihar, India (serving global clients across US, UK, Middle East, and India). Feel free to message anytime!";
+    return "You can reach our team and founder Rahul directly: 📱 WhatsApp/Call: +91 7091863003 | ✉️ Email: contact@brandmarksolutions.site | 📍 Office: Gangotri, Buddha Colony, Patna, Bihar, India (serving global clients across US, UK, Middle East, and India). Feel free to message anytime!";
   }
 
   // 2. Careers & Hiring (with word boundaries to avoid collision with 'app' keywords)

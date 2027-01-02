@@ -88,7 +88,7 @@ Or reply with your business size and we'll recommend the best plan! 🎯`,
 
 Our team is ready to help you grow your business online.
 
-📧 Email: info.aimservicesprivatelimited@gmail.com
+📧 Email: contact@brandmarksolutions.site
 🌐 Website: brandmarksolutions.site
 📱 WhatsApp: This chat!
 

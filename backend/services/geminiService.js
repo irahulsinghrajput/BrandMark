@@ -79,7 +79,7 @@ BrandMark Solutions offers:
 
 Key info:
 - Website: brandmarksolutions.site
-- Email: info.aimservicesprivatelimited@gmail.com
+- Email: contact@brandmarksolutions.site
 - Free SEO Audit available at: brandmarksolutions.site
 
 NEVER share: pricing (unless asked), specific employee names, or make guarantees about rankings.

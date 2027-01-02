@@ -16,6 +16,8 @@ describe('Chat API Route (/api/chat)', () => {
     test('routes WhatsApp queries to contact information', () => {
       const reply = getIntelligentReply('What is your WhatsApp number?');
       expect(reply).toContain('WhatsApp/Call: +91 7091863003');
+      expect(reply).toContain('contact@brandmarksolutions.site');
+      expect(reply).not.toContain('aimservicesprivatelimited');
     });
 
     test('routes job application queries to careers', () => {
